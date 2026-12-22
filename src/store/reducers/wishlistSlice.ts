@@ -7,6 +7,7 @@ export interface WishlistItem {
   prix: number;
   image: string;
   category?: string;
+  stock?: number;
 }
 
 export interface WishlistState {

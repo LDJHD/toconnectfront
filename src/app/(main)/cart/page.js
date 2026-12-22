@@ -1,16 +1,13 @@
-import Cart from '@/components/cart/Cart'
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb'
+import Cart from "@/components/cart/Cart";
+import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
 
-const page = () => {
+export const metadata = { title: "Mon panier" };
+
+export default function Page() {
   return (
     <>
-
-
-      <Breadcrumb title={"Cart"} />
+      <Breadcrumb title="Mon panier" />
       <Cart />
-
     </>
-  )
+  );
 }
-
-export default page

@@ -9,7 +9,7 @@ const Service = () => {
         <div className="container">
           <div className="section-title-2">
             <h2 className="gi-title">
-              Nos <span style={{ color: "#e50914" }}>Services</span>
+              Nos <span style={{ color: "#267A58" }}>Services</span>
             </h2>
             <p>
               Notre plateforme regroupe vos abonnements comme Netflix, Prime Video et Spotify, tout en proposant la vente de produits alimentaires, des packs de ravitaillement et des services de restauration. Une solution simple et pratique pour répondre à tous vos besoins au quotidien.

@@ -57,7 +57,7 @@ function SouscrireEchecContent() {
                       href="/abonnements"
                       style={{
                         display: "inline-block",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         padding: "13px 35px",
                         borderRadius: "12px",

@@ -14,7 +14,7 @@ function CtaBanner() {
               <div
                 className="tkn-panel"
                 style={{
-                  background: "linear-gradient(135deg, #e50914 0%, #b20710 60%, #8f0a12 100%)",
+                  background: "linear-gradient(135deg, #267A58 0%, #1D5F44 60%, #8f0a12 100%)",
                 }}
               >
                 <div
@@ -69,7 +69,7 @@ function CtaBanner() {
                   className="tkn-ring"
                   style={{ width: "110px", height: "110px", right: "60px", bottom: "-40px" }}
                 />
-                <div className="tkn-ico" style={{ background: "rgba(229,9,20,0.22)" }}>
+                <div className="tkn-ico" style={{ background: "rgba(38,122,88,0.22)" }}>
                   <i className="fi-rr-shopping-bag" style={{ color: "#ff6b74" }}></i>
                 </div>
                 <span

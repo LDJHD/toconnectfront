@@ -143,11 +143,11 @@ function HeaderTwo({ cartItems, wishlistItems }) {
                   <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
                     <img
                       src="/assets/img/logo/logo.png"
-                      alt="Tkp Store"
+                      alt="To Connect"
                       style={{ maxHeight: "45px" }}
                     />
-                    {/* <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "#e50914", lineHeight: 1.1 }}>
-                      Tkp Store<br />
+                    {/* <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "#267A58", lineHeight: 1.1 }}>
+                      To Connect<br />
                       <span style={{ fontSize: "0.7rem", color: "#333", fontWeight: 400 }}>TV & Boutique</span>
                     </span> */}
                   </Link>
@@ -259,7 +259,7 @@ function HeaderTwo({ cartItems, wishlistItems }) {
                             </a>
                           </li>
                           <li>
-                            <span className="dropdown-item" style={{ color: "#e50914", fontWeight: 700 }}>
+                            <span className="dropdown-item" style={{ color: "#267A58", fontWeight: 700 }}>
                               Mes points: {userPoints.toFixed(2)}
                             </span>
                           </li>
@@ -306,7 +306,7 @@ function HeaderTwo({ cartItems, wishlistItems }) {
                               position: "absolute",
                               top: "-6px",
                               right: "-8px",
-                              background: "#e50914",
+                              background: "#267A58",
                               color: "#fff",
                               fontSize: "0.65rem",
                               fontWeight: 700,
@@ -395,7 +395,7 @@ function HeaderTwo({ cartItems, wishlistItems }) {
             />
             <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
               <button onClick={() => setShowCodeModal(false)} style={{ border: "1px solid #ddd", background: "#fff", borderRadius: "8px", padding: "8px 12px" }}>Annuler</button>
-              <button onClick={handleRedeemCode} disabled={submittingCode} style={{ border: "none", background: "#e50914", color: "#fff", borderRadius: "8px", padding: "8px 12px", opacity: submittingCode ? 0.7 : 1 }}>
+              <button onClick={handleRedeemCode} disabled={submittingCode} style={{ border: "none", background: "#267A58", color: "#fff", borderRadius: "8px", padding: "8px 12px", opacity: submittingCode ? 0.7 : 1 }}>
                 {submittingCode ? "Validation..." : "Valider"}
               </button>
             </div>

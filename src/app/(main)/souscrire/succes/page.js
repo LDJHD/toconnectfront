@@ -1,7 +1,7 @@
 import SouscrireSuccess from "@/components/subscriptions/SouscrireSuccess";
 
 export const metadata = {
-  title: "Paiement confirmé - Tkp Store",
+  title: "Paiement confirmé - To Connect",
 };
 
 export default function SuccesPage() {

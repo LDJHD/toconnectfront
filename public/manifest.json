@@ -1,11 +1,11 @@
 {
-  "name": "Tkp Store",
-  "short_name": "Tkp Store",
+  "name": "To Connect",
+  "short_name": "To Connect",
   "description": "Plateforme d'abonnements streaming & boutique en ligne",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#e50914",
+  "theme_color": "#267B59",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -15,12 +15,15 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/assets/img/favicon/favicon.png",
+      "src": "/assets/img/favicon/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "categories": ["shopping", "entertainment"],
+  "categories": [
+    "shopping",
+    "entertainment"
+  ],
   "lang": "fr"
 }

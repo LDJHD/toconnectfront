@@ -25,7 +25,7 @@ function HeroStreaming() {
           width: "520px",
           height: "520px",
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(229,9,20,0.16) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(38,122,88,0.16) 0%, transparent 70%)",
         }}
       />
       <div
@@ -63,9 +63,9 @@ function HeroStreaming() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "8px",
-                    background: "rgba(229,9,20,0.14)",
-                    border: "1px solid rgba(229,9,20,0.35)",
-                    color: "#ff8a92",
+                    background: "rgba(38,122,88,0.14)",
+                    border: "1px solid rgba(38,122,88,0.35)",
+                    color: "#8FD4B5",
                     padding: "7px 18px",
                     borderRadius: "30px",
                     fontSize: "0.82rem",
@@ -91,8 +91,8 @@ function HeroStreaming() {
                   Vos abonnements{" "}
                   <span
                     style={{
-                      color: "#e50914",
-                      background: "linear-gradient(90deg, #ff3b47, #e50914)",
+                      color: "#267A58",
+                      background: "linear-gradient(90deg, #ff3b47, #267A58)",
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       WebkitTextFillColor: "transparent",
@@ -180,7 +180,7 @@ function HeroStreaming() {
               >
                 <img
                   src="/assets/img/hero-bg/heroimage1.jpg"
-                  alt="Tkp Store - Streaming & Boutique"
+                  alt="To Connect - Streaming & Boutique"
                   style={{
                     width: "100%",
                     maxWidth: "520px",

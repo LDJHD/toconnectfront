@@ -1,9 +1,12 @@
-"use client";
+import { Suspense } from "react";
+import ShopPage from "@/components/site/ShopPage";
 
-import SearchPage from "@/components/search/SearchPage";
+export const metadata = { title: "Recherche" };
 
-const page = () => {
-  return <SearchPage />;
-};
-
-export default page;
+export default function Page() {
+  return (
+    <Suspense>
+      <ShopPage />
+    </Suspense>
+  );
+}

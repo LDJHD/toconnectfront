@@ -20,7 +20,7 @@ function HeaderOne({ cartItems, wishlistItems }) {
 
   return (
     <>
-      {/* <div className="header-top" style={{ background: "linear-gradient(135deg, #e50914 0%, #b20710 100%)" }}>
+      {/* <div className="header-top" style={{ background: "linear-gradient(135deg, #267A58 0%, #1D5F44 100%)" }}>
         <div className="container">
           <div className="row align-itegi-center">
             <div className="col text-left header-top-left d-lg-block">
@@ -43,7 +43,7 @@ function HeaderOne({ cartItems, wishlistItems }) {
             </div>
             <div className="col text-center header-top-center">
               <div className="header-top-message" style={{ color: "#fff", fontWeight: 600 }}>
-                Tkp Store - Vos abonnements streaming & plus encore
+                To Connect - Vos abonnements streaming & plus encore
               </div>
             </div>
             <div className="col header-top-right d-none d-lg-block">

@@ -23,7 +23,7 @@ const DEFAULT_PLATFORM_IMAGES: Record<string, string> = {
 };
 
 // Couleur unifiée de la marque (design system v2)
-const getPlatformColor = (_plateforme: string) => "#e50914";
+const getPlatformColor = (_plateforme: string) => "#267A58";
 
 function SouscrirePage() {
   const searchParams = useSearchParams();
@@ -62,7 +62,7 @@ function SouscrirePage() {
   }, [typeCompteId, router]);
 
   const montantTotal = plan ? Number(plan.prix) * duree : 0;
-  const color = plan ? getPlatformColor(plan.plateforme) : "#e50914";
+  const color = plan ? getPlatformColor(plan.plateforme) : "#267A58";
 
   const lancerPaiement = async () => {
     setPayError("");
@@ -116,7 +116,7 @@ function SouscrirePage() {
     const ecrans = plan.nombreEcran || plan.nombre_ecran || 1;
 
     let msg =
-      `*COMMANDE ABONNEMENT - Tkp Store*\n\n` +
+      `*COMMANDE ABONNEMENT - To Connect*\n\n` +
       `*Plateforme :* ${plan.plateforme}\n` +
       `*Formule :* ${plan.nom}\n` +
       `*Ecrans :* ${ecrans}\n` +
@@ -451,7 +451,7 @@ function SouscrirePage() {
                             minWidth: "140px",
                             padding: "12px 16px",
                             borderRadius: "12px",
-                            border: moyenPaiement === "geniuspay" ? "2px solid #e50914" : "1px solid #ddd",
+                            border: moyenPaiement === "geniuspay" ? "2px solid #267A58" : "1px solid #ddd",
                             background: moyenPaiement === "geniuspay" ? "#fff6f6" : "#fff",
                             color: "#333",
                             fontWeight: 600,

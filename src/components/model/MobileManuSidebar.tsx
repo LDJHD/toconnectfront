@@ -101,7 +101,7 @@ const MobileManuSidebar = ({
       {isMobileMenuOpen && (
         <div id="gi-mobile-menu" className="gi-mobile-menu gi-menu-open">
           <div className="gi-menu-title">
-            <span className="menu_title" style={{ color: "#e50914", fontWeight: 700 }}>Tkp Store</span>
+            <span className="menu_title" style={{ color: "#267A58", fontWeight: 700 }}>To Connect</span>
             <button onClick={closeMobileManu} className="gi-close-menu">
               x
             </button>
@@ -218,7 +218,7 @@ const MobileManuSidebar = ({
                         height: "18px",
                         padding: "0 5px",
                         borderRadius: "999px",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         fontSize: "0.72rem",
                         display: "inline-flex",
@@ -263,7 +263,7 @@ const MobileManuSidebar = ({
                         height: "18px",
                         padding: "0 5px",
                         borderRadius: "999px",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         fontSize: "0.72rem",
                         display: "inline-flex",
@@ -389,7 +389,7 @@ const MobileManuSidebar = ({
                               style={{
                                 display: "block",
                                 padding: "10px 15px",
-                                color: "#e50914",
+                                color: "#267A58",
                                 fontWeight: 700,
                               }}
                             >
@@ -404,7 +404,7 @@ const MobileManuSidebar = ({
                           <li>
                             <a
                               onClick={handleLogout}
-                              style={{ cursor: "pointer", color: "#e50914" }}
+                              style={{ cursor: "pointer", color: "#267A58" }}
                             >
                               Déconnexion
                             </a>
@@ -535,7 +535,7 @@ const MobileManuSidebar = ({
                 disabled={submittingCode}
                 style={{
                   border: "none",
-                  background: "#e50914",
+                  background: "#267A58",
                   color: "#fff",
                   borderRadius: "8px",
                   padding: "8px 12px",

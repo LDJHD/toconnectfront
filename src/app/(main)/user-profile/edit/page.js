@@ -1,13 +1,5 @@
-"use client";
-
-import ProfileEdit from "@/components/profile-Edit/ProfileEdit";
-import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return (
-    <>
-      <Breadcrumb title={"Edit Profile"} />
-      <ProfileEdit />
-    </>
-  );
+  redirect("/compte/profil");
 }

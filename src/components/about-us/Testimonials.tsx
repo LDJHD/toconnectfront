@@ -2,7 +2,7 @@
 
 const Testimonials = () => {
   const testimonials = [
-    { name: "Kofi A.", text: "Grâce à Tkp Store, j'ai accès à Netflix et Spotify à des prix imbattables. Service rapide et fiable !", rating: 5 },
+    { name: "Kofi A.", text: "Grâce à To Connect, j'ai accès à Netflix et Spotify à des prix imbattables. Service rapide et fiable !", rating: 5 },
     { name: "Aminata D.", text: "La boutique en ligne est super pratique. Livraison rapide à Cotonou !", rating: 5 },
     { name: "Jean-Marc T.", text: "Le pack alimentaire est une excellente idée. Je compose mon panier chaque semaine.", rating: 4 },
   ];
@@ -22,7 +22,7 @@ const Testimonials = () => {
                   {"★".repeat(t.rating)}{"☆".repeat(5 - t.rating)}
                 </div>
                 <p style={{ color: "#555", fontStyle: "italic", marginBottom: "15px" }}>"{t.text}"</p>
-                <strong style={{ color: "#e50914" }}>{t.name}</strong>
+                <strong style={{ color: "#267A58" }}>{t.name}</strong>
               </div>
             </div>
           ))}

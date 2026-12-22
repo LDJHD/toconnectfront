@@ -1,18 +1,13 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb'
-import Wishlist from '@/components/wishlist/Wishlist'
+import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
+import Wishlist from "@/components/wishlist/Wishlist";
 
+export const metadata = { title: "Mes favoris" };
 
-
-const page = () => {
-    return (
-        <>
-
-
-            <Breadcrumb title={"Wishlist"} />
-            <Wishlist />
-
-        </>
-    )
+export default function Page() {
+  return (
+    <>
+      <Breadcrumb title="Mes favoris" />
+      <Wishlist />
+    </>
+  );
 }
-
-export default page

@@ -16,14 +16,14 @@
 }
 
 .cat-card:hover .cat-card-inner {
-  border-color: #e50914;
-  box-shadow: 0 4px 20px rgba(229,9,20,0.15);
+  border-color: #267A58;
+  box-shadow: 0 4px 20px rgba(38,122,88,0.15);
 }
 
 .cat-card:hover .cat-icon {
-  color: #e50914 !important;
+  color: #267A58 !important;
 }
 
 .cat-card:hover .cat-title {
-  color: #e50914 !important;
+  color: #267A58 !important;
 }

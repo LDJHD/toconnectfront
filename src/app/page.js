@@ -1,8 +1,11 @@
-import { redirect } from 'next/navigation';
+import LayoutOne from "@/components/layout/layout-one";
+import Home from "@/components/site/Home";
 
+// L'accueil est servi directement sur "/" (plus de redirection vers /home).
 export default function RootPage() {
-  redirect('/home');
-  // This component will never actually render anything
-  // because it immediately redirects to the main home page
-  return null;
+  return (
+    <LayoutOne>
+      <Home />
+    </LayoutOne>
+  );
 }

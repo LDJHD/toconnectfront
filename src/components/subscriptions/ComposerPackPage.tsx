@@ -8,8 +8,13 @@ import { showErrorToast, showSuccessToast } from "../toast-popup/Toastify";
 import { articlesService } from "@/lib/services/articles";
 import { categoriesService } from "@/lib/services/categories";
 import { packsService } from "@/lib/services/packs";
-import { panierService } from "@/lib/services/panier";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/store";
+import { addItem } from "@/store/reducers/cartSlice";
+import { getCartSessionId } from "@/lib/cartSync";
+import { apiError, asList } from "@/lib/format";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3333";
 
@@ -19,13 +24,15 @@ function ComposerPackPage() {
   const [packItems, setPackItems] = useState<any[]>([]);
   const [packName, setPackName] = useState("Mon Pack Personnalise");
   const [creating, setCreating] = useState(false);
+  const dispatch = useDispatch();
+  const cartSessionId = useSelector((st: RootState) => st.cart.sessionId);
 
   useEffect(() => {
     const fetchArticles = async () => {
       try {
         // Find alimentation category ID, then fetch its articles
         const catRes = await categoriesService.getAll();
-        const cats = catRes.data || catRes || [];
+        const cats = asList(catRes);
         const alimCat = cats.find((c: any) => (c.nom || "").toLowerCase().includes("alimentation"));
         const params: any = { limit: 50 };
         if (alimCat) params.category_id = alimCat.id;
@@ -100,14 +107,14 @@ function ComposerPackPage() {
       .join("\n");
 
     const message =
-      `*COMMANDE PACK Tkp Store*\n\n` +
+      `*COMMANDE PACK To Connect*\n\n` +
       `*Nom du pack :* ${packName}\n\n` +
       `*Articles :*\n${lignes}\n\n` +
       `*TOTAL : ${totalPack.toLocaleString("fr-FR")} F*\n\n` +
       `Je souhaite passer cette commande.`;
 
     const encoded = encodeURIComponent(message);
-    const waUrl = `https://wa.me/22967357728?text=${encoded}`;
+    const waUrl = `https://wa.me/${BRAND.whatsapp}?text=${encoded}`;
     window.open(waUrl, "_blank");
   };
 
@@ -119,8 +126,8 @@ function ComposerPackPage() {
 
     setCreating(true);
     try {
-      const sessionId = localStorage.getItem("session_id") || `session_${Date.now()}`;
-      localStorage.setItem("session_id", sessionId);
+      // Correctif : même session que le panier + ajout au panier Redux (source de vérité au checkout).
+      const sessionId = getCartSessionId(cartSessionId);
 
       const payload = {
         nom: packName,
@@ -132,19 +139,23 @@ function ComposerPackPage() {
       };
 
       const res = await packsService.create(payload);
-      const pack = res.data || res;
+      const pack = res.data?.pack || res.data || res;
+      if (!pack?.id) throw new Error("Pack invalide");
 
-      // Add pack to cart
-      await panierService.addItem({
-        sessionId,
-        packId: pack.id,
-        quantite: 1,
-      });
+      dispatch(addItem({
+        id: -Number(pack.id),
+        packId: Number(pack.id),
+        nom: `Pack : ${pack.nom || packName}`,
+        prix: Number(pack.prixTotal ?? totalPack),
+        image: packItems[0]?.image ? (String(packItems[0].image).startsWith("http") ? packItems[0].image : `${BACKEND_URL}${packItems[0].image}`) : "/assets/img/common/about.png",
+        category: "Pack composé",
+        quantity: 1,
+      }));
 
-      showSuccessToast("Pack cree et ajoute au panier !");
+      showSuccessToast("Pack créé et ajouté au panier !");
       setPackItems([]);
     } catch (err: any) {
-      showErrorToast(err?.response?.data?.message || "Erreur lors de la creation du pack");
+      showErrorToast(apiError(err, "Erreur lors de la création du pack"));
     } finally {
       setCreating(false);
     }
@@ -158,7 +169,7 @@ function ComposerPackPage() {
           <Fade triggerOnce duration={400}>
             <div className="text-center" style={{ marginBottom: "40px" }}>
               <h2 style={{ fontSize: "2rem", fontWeight: 700 }}>
-                Composez votre <span style={{ color: "#e50914" }}>Pack</span>
+                Composez votre <span style={{ color: "#267A58" }}>Pack</span>
               </h2>
               <p style={{ color: "#666", maxWidth: "500px", margin: "10px auto 0" }}>
                 Selectionnez les articles de votre choix pour creer votre pack personnalise
@@ -176,7 +187,7 @@ function ComposerPackPage() {
               ) : articles.length === 0 ? (
                 <div className="text-center" style={{ padding: "40px", color: "#999" }}>
                   <p>Aucun article disponible pour le moment.</p>
-                  <Link href="/boutique" style={{ color: "#e50914", fontWeight: 600 }}>
+                  <Link href="/boutique" style={{ color: "#267A58", fontWeight: 600 }}>
                     Voir la boutique
                   </Link>
                 </div>
@@ -197,7 +208,7 @@ function ComposerPackPage() {
                             borderRadius: "12px",
                             overflow: "hidden",
                             boxShadow: "0 2px 10px rgba(0,0,0,0.06)",
-                            border: inPack ? "2px solid #e50914" : "1px solid #eee",
+                            border: inPack ? "2px solid #267A58" : "1px solid #eee",
                             transition: "all 0.3s ease",
                           }}
                         >
@@ -227,7 +238,7 @@ function ComposerPackPage() {
                                   position: "absolute",
                                   top: "8px",
                                   right: "8px",
-                                  background: "#e50914",
+                                  background: "#267A58",
                                   color: "#fff",
                                   width: "24px",
                                   height: "24px",
@@ -263,13 +274,13 @@ function ComposerPackPage() {
                                 alignItems: "center",
                               }}
                             >
-                              <span style={{ fontWeight: 700, color: "#e50914" }}>
+                              <span style={{ fontWeight: 700, color: "#267A58" }}>
                                 {Number(article.prixPromo || article.prix).toLocaleString("fr-FR")} F
                               </span>
                               <button
                                 onClick={() => addToPackItems(article)}
                                 style={{
-                                  background: "#e50914",
+                                  background: "#267A58",
                                   color: "#fff",
                                   border: "none",
                                   width: "30px",
@@ -308,7 +319,7 @@ function ComposerPackPage() {
                 }}
               >
                 <h5 style={{ fontWeight: 700, marginBottom: "15px" }}>
-                  <i className="fi-rr-box-open" style={{ marginRight: "8px", color: "#e50914" }}></i>
+                  <i className="fi-rr-box-open" style={{ marginRight: "8px", color: "#267A58" }}></i>
                   Mon Pack
                 </h5>
 
@@ -387,7 +398,7 @@ function ComposerPackPage() {
                               borderRadius: "6px",
                               border: "none",
                               background: "#fee",
-                              color: "#e50914",
+                              color: "#267A58",
                               cursor: "pointer",
                               fontSize: "0.7rem",
                               marginLeft: "5px",
@@ -409,7 +420,7 @@ function ComposerPackPage() {
                       }}
                     >
                       <span style={{ fontWeight: 700 }}>Total</span>
-                      <span style={{ fontWeight: 800, color: "#e50914", fontSize: "1.2rem" }}>
+                      <span style={{ fontWeight: 800, color: "#267A58", fontSize: "1.2rem" }}>
                         {totalPack.toLocaleString("fr-FR")} F
                       </span>
                     </div>
@@ -419,7 +430,7 @@ function ComposerPackPage() {
                       style={{
                         width: "100%",
                         marginTop: "15px",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         border: "none",
                         padding: "13px",
@@ -436,7 +447,7 @@ function ComposerPackPage() {
                         e.currentTarget.style.background = "#c40710";
                       }}
                       onMouseOut={(e) => {
-                        e.currentTarget.style.background = "#e50914";
+                        e.currentTarget.style.background = "#267A58";
                       }}
                     >
                       <i className="fi-rr-shopping-bag" style={{ color: "#fff" }}></i>

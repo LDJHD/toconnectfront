@@ -1,117 +1,29 @@
 "use client";
-import { RootState } from "@/store";
-import React from "react";
-import { useSelector } from "react-redux";
 
-const TrackOrder = () => {
-  const login = useSelector(
-    (state: RootState) => state.registration.isAuthenticated
-  );
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { FiSearch, FiPackage } from "react-icons/fi";
 
-  if (!login) {
-    return (
-      <div className="container">
-      <p>
-        Please <a href="/login">login</a> or <a href="/login">register</a> to view this page.
-      </p>
-    </div>
-    );
-  }
+export default function TrackOrder() {
+  const router = useRouter();
+  const [numero, setNumero] = useState("");
   return (
-    <>
-      <section className="gi-track padding-tb-40">
-        <div className="container">
-          <div className="section-title-2">
-            <h2 className="gi-title">
-              Track<span> Order</span>
-            </h2>
-            <p>We delivering happiness and needs, Faster than you can think.</p>
-          </div>
-          <div className="row">
-            <div className="container">
-              <div className="gi-track-box">
-                {/* <!-- Details--> */}
-                <div className="row">
-                  <div className="col-md-4 m-b-767">
-                    <div className="gi-track-card">
-                      <span className="gi-track-title">order</span>
-                      <span>#6152</span>
-                    </div>
-                  </div>
-                  <div className="col-md-4 m-b-767">
-                    <div className="gi-track-card">
-                      <span className="gi-track-title">Grasshoppers</span>
-                      <span>v534hb</span>
-                    </div>
-                  </div>
-                  <div className="col-md-4 m-b-767">
-                    <div className="gi-track-card">
-                      <span className="gi-track-title">Expected date</span>
-                      <span>June 17, 2019</span>
-                    </div>
-                  </div>
-                </div>
-                {/* <!-- Progress--> */}
-                <div className="gi-steps">
-                  <div className="gi-steps-body">
-                    <div className="gi-step gi-step-completed">
-                      <span className="gi-step-indicator">
-                        <i className="fa fa-check" aria-hidden="true"></i>
-                      </span>
-                      <span className="gi-step-icon">
-                        <i className="fi fi-rs-comment-check"></i>
-                      </span>
-                      Order<br></br> confirmed
-                    </div>
-
-                    <div className="gi-step gi-step-completed">
-                      <span className="gi-step-indicator">
-                        <i className="fa fa-check" aria-hidden="true"></i>
-                      </span>
-                      <span className="gi-step-icon">
-                        <i className="fi fi-rs-settings"></i>
-                      </span>
-                      Processing<br></br> order
-                    </div>
-                    <div className="gi-step gi-step-active">
-                      <span className="gi-step-icon">
-                        <i className="fi fi-rs-gift"></i>
-                      </span>
-                      Quality<br></br> check
-                    </div>
-                    <div className="gi-step">
-                      <span className="gi-step-icon">
-                        <i className="fi fi-rs-truck-side"></i>
-                      </span>
-                      Product<br></br> dispatched
-                    </div>
-                    <div className="gi-step">
-                      <span className="gi-step-icon">
-                        <i className="fi fi-rs-home"></i>
-                      </span>
-                      Product<br></br> delivered
-                    </div>
-                  </div>
-                  <div className="gi-steps-header">
-                    <div className="progress">
-                      <div
-                        className="progress-bar"
-                        role="progressbar"
-                        style={{ width: "50%" }}
-                        aria-valuenow={50}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                      ></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="tc-section--tight">
+      <div className="tc-container" style={{ maxWidth: 560 }}>
+        <div className="tc-card tc-card__pad" style={{ textAlign: "center" }}>
+          <div className="tc-empty__ico" style={{ margin: "0 auto 16px" }}><FiPackage /></div>
+          <h2 style={{ fontSize: "1.3rem", fontWeight: 800 }}>Où en est ma commande ?</h2>
+          <p style={{ color: "var(--tc-muted)", marginBottom: 20 }}>Le numéro commence par <b>CMD-</b> et figure dans votre message WhatsApp de confirmation.</p>
+          <form onSubmit={(e) => { e.preventDefault(); if (numero.trim()) router.push(`/commande/${encodeURIComponent(numero.trim().toUpperCase())}`); }} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <input className="tc-input" style={{ flex: 1, minWidth: 220 }} value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="CMD-1700000000000-ABC123" aria-label="Numéro de commande" />
+            <button className="tc-btn tc-btn--primary"><FiSearch /> Suivre</button>
+          </form>
+          <p style={{ fontSize: ".85rem", color: "var(--tc-muted)", marginTop: 18, marginBottom: 0 }}>
+            Vous avez un compte ? Retrouvez toutes vos commandes dans <Link href="/compte/commandes" className="tc-textlink">votre espace client</Link>.
+          </p>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
-};
-
-export default TrackOrder;
+}

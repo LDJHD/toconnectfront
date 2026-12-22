@@ -1,14 +1,12 @@
-import LoginPage from '@/components/login/LoginPage'
+import { Suspense } from "react";
+import LoginPage from "@/components/login/LoginPage";
 
-const page = () => {
-    return (
-        <>
+export const metadata = { title: "Connexion" };
 
-
-            <LoginPage />
-
-        </>
-    )
+export default function Page() {
+  return (
+    <Suspense>
+      <LoginPage />
+    </Suspense>
+  );
 }
-
-export default page

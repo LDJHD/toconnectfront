@@ -1,18 +1,5 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb'
-import UserProfile from '@/components/user-profile/UserProfile'
+import { redirect } from "next/navigation";
 
-
-
-const page = () => {
-    return (
-        <>
-
-
-            <Breadcrumb title={"Profile"} />
-            <UserProfile />
-
-        </>
-    )
+export default function Page() {
+  redirect("/compte/profil");
 }
-
-export default page

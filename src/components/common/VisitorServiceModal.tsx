@@ -5,8 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 const WA_NUMBER = "22967357728";
 const SHOW_DELAY_MS = 2 * 60 * 1000;
 const MAX_DAILY_SHOWS = 2;
-const STORAGE_KEY = "tkp_service_modal_daily";
-const SESSION_KEY = "tkp_service_modal_session_shows";
+const STORAGE_KEY = "toconnect_service_modal_daily";
+const SESSION_KEY = "toconnect_service_modal_session_shows";
 
 function getTodayKey() {
   const now = new Date();

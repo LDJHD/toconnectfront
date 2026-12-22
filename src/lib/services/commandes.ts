@@ -13,6 +13,6 @@ export const commandesService = {
   create(data: CreateCommandeData) { return api.post('/commandes/create', data) },
   getByNumero(numero: string) { return api.get(`/commandes/view/${numero}`) },
   historique(email: string) { return api.post('/commandes/historique', { email }) },
-  getAll() { return api.get('/commandes') },
+  getAll(params?: any) { return api.get('/commandes', { params }) },
   updateStatut(id: number, statut: string) { return api.put(`/commandes/statut/${id}`, { statut }) },
 }

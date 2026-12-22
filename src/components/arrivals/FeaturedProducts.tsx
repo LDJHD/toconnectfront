@@ -29,7 +29,7 @@ function FeaturedProducts() {
     return (
       <section style={{ padding: "60px 0" }}>
         <div className="container text-center">
-          <div className="spinner-border" role="status" style={{ color: "#e50914" }}>
+          <div className="spinner-border" role="status" style={{ color: "#267A58" }}>
             <span className="visually-hidden">Chargement...</span>
           </div>
         </div>

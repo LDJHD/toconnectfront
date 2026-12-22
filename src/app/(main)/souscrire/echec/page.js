@@ -1,7 +1,7 @@
 import SouscrireEchec from "@/components/subscriptions/SouscrireEchec";
 
 export const metadata = {
-  title: "Paiement échoué - Tkp Store",
+  title: "Paiement échoué - To Connect",
 };
 
 export default function EchecPage() {

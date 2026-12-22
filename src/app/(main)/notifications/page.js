@@ -1,9 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import NotificationsCenterPage from "@/components/subscriptions/NotificationsCenterPage";
-
-const page = () => {
-  return <NotificationsCenterPage />;
-};
-
-export default page;
+export default function Page() {
+  redirect("/compte/notifications");
+}

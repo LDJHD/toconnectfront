@@ -130,7 +130,7 @@ function SearchPage() {
                 ) : (
                   <div className="row">
                     {abonnementResults.map((plan: any) => {
-                      const getPlatformColor = (_plateforme: string) => "#e50914";
+                      const getPlatformColor = (_plateforme: string) => "#267A58";
                       const DEFAULT_PLATFORM_IMAGES: Record<string, string> = {
                         Netflix: "/assets/img/category/netflix.jpeg",
                         "Prime Video": "/assets/img/category/prime.jpeg",
@@ -230,7 +230,7 @@ function SearchPage() {
                                   style={{
                                     display: "block",
                                     textAlign: "center",
-                                    background: "#e50914",
+                                    background: "#267A58",
                                     color: "#fff",
                                     padding: "10px 20px",
                                     borderRadius: "10px",

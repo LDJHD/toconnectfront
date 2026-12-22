@@ -36,7 +36,7 @@ const Contact = () => {
     try {
       // Send contact message via WhatsApp link + email to admin
       const whatsappMsg = encodeURIComponent(
-        `Nouveau message de contact Tkp Store:\n\nNom: ${formData.nom}\nEmail: ${formData.email}\nTel: ${formData.telephone}\n\nMessage:\n${formData.message}`
+        `Nouveau message de contact To Connect:\n\nNom: ${formData.nom}\nEmail: ${formData.email}\nTel: ${formData.telephone}\n\nMessage:\n${formData.message}`
       );
       window.open(`https://wa.me/22967357728?text=${whatsappMsg}`, "_blank");
 
@@ -56,7 +56,7 @@ const Contact = () => {
         <div className="container">
           <div className="section-title-2">
             <h2 className="gi-title">
-              Nous <span style={{ color: "#e50914" }}>Contacter</span>
+              Nous <span style={{ color: "#267A58" }}>Contacter</span>
             </h2>
             <p>
               Une question, un besoin ou une preoccupation ? N'hesitez pas a nous ecrire.
@@ -145,7 +145,7 @@ const Contact = () => {
                 }}
               >
                 <h3 style={{ fontWeight: 700, marginBottom: "15px" }}>
-                  Tkp Store
+                  To Connect
                 </h3>
                 <p style={{ opacity: 0.8, lineHeight: 1.6, marginBottom: "25px" }}>
                   Votre plateforme d'abonnements streaming et boutique en ligne.
@@ -159,7 +159,7 @@ const Contact = () => {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "8px",
-                    background: "#e50914",
+                    background: "#267A58",
                     color: "#fff",
                     padding: "12px 25px",
                     borderRadius: "30px",
@@ -237,7 +237,7 @@ const Contact = () => {
                   className="gi-btn-2"
                   disabled={loading}
                   style={{
-                    background: "#e50914",
+                    background: "#267A58",
                     border: "none",
                     padding: "12px 30px",
                     borderRadius: "10px",

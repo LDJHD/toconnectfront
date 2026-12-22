@@ -66,7 +66,7 @@ const ProductPage = ({
   if (!product) return (
     <div className="container" style={{ padding: "60px 0", textAlign: "center" }}>
       <h4>Produit non trouvé</h4>
-      <Link href="/boutique/" style={{ color: "#e50914" }}>Retour à la boutique</Link>
+      <Link href="/boutique/" style={{ color: "#267A58" }}>Retour à la boutique</Link>
     </div>
   );
 
@@ -124,7 +124,7 @@ const ProductPage = ({
             <div className="col-md-7" style={{ paddingLeft: "30px" }}>
               <div className="single-pro-content">
                 {product.category?.nom && (
-                  <Link href={`/boutique?cat=${product.category.nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()}`} style={{ color: "#e50914", fontSize: "0.9rem", textTransform: "uppercase" }}>
+                  <Link href={`/boutique?cat=${product.category.nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()}`} style={{ color: "#267A58", fontSize: "0.9rem", textTransform: "uppercase" }}>
                     {product.category.nom}
                   </Link>
                 )}
@@ -132,7 +132,7 @@ const ProductPage = ({
                   {product.nom}
                 </h5>
                 <div style={{ marginBottom: "15px" }}>
-                  <span style={{ color: "#e50914", fontSize: "1.5rem", fontWeight: 700 }}>
+                  <span style={{ color: "#267A58", fontSize: "1.5rem", fontWeight: 700 }}>
                     {Number(product.prixPromo || product.prix).toLocaleString("fr-FR")} F
                   </span>
                   {product.prixPromo && (
@@ -161,7 +161,7 @@ const ProductPage = ({
                     onClick={handleCart}
                     aria-pressed={inCart}
                     style={{
-                      background: inCart ? "#198754" : "#e50914",
+                      background: inCart ? "#198754" : "#267A58",
                       color: "#fff",
                       border: "none",
                       padding: "10px 25px",
@@ -172,7 +172,7 @@ const ProductPage = ({
                   >
                     {inCart ? "Dans le panier" : "Ajouter au panier"}
                   </button>
-                  <button onClick={handleWishlist} style={{ background: isInWishlist ? "#e50914" : "#f5f5f5", color: isInWishlist ? "#fff" : "#333", border: "none", padding: "10px 15px", borderRadius: "8px", cursor: "pointer" }}>
+                  <button onClick={handleWishlist} style={{ background: isInWishlist ? "#267A58" : "#f5f5f5", color: isInWishlist ? "#fff" : "#333", border: "none", padding: "10px 15px", borderRadius: "8px", cursor: "pointer" }}>
                     <i className="fi-rr-heart"></i>
                   </button>
                 </div>

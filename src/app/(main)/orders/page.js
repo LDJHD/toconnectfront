@@ -1,18 +1,5 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb'
-import OrderPage from '@/components/order-page/Orders'
+import { redirect } from "next/navigation";
 
-
-
-const page = () => {
-    return (
-        <>
-
-
-            <Breadcrumb title={"My Orders"} />
-            <OrderPage />
-
-        </>
-    )
+export default function Page() {
+  redirect("/compte/commandes");
 }
-
-export default page

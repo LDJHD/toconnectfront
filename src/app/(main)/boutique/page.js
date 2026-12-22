@@ -1,26 +1,12 @@
-"use client";
-import { Suspense } from 'react';
-import Shop from '@/components/shop-sidebar/Shop';
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import Spinner from '@/components/button/Spinner';
+import { Suspense } from "react";
+import ShopPage from "@/components/site/ShopPage";
 
-const page = () => {
+export const metadata = { title: "Boutique en ligne", description: "Supermarché, mode, chaussures, cosmétiques, restauration : commandez en ligne et faites-vous livrer." };
+
+export default function Page() {
   return (
-    <>
-      <Breadcrumb title={"Boutique"} />
-      <section className="gi-shop">
-        <div className="container">
-          <Suspense fallback={<Spinner />}>
-            <Shop
-              order={"order-lg-last order-md-first"}
-              lg={9}
-              xl={4}
-            />
-          </Suspense>
-        </div>
-      </section>
-    </>
-  )
+    <Suspense>
+      <ShopPage />
+    </Suspense>
+  );
 }
-
-export default page;

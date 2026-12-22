@@ -301,15 +301,15 @@ a {
 @keyframes pulseMenu {
   0% {
     transform: scale(1);
-    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+    box-shadow: 0 4px 12px rgba(38,122,88, 0.35);
   }
   50% {
     transform: scale(1.06);
-    box-shadow: 0 8px 18px rgba(229, 9, 20, 0.45);
+    box-shadow: 0 8px 18px rgba(38,122,88, 0.45);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+    box-shadow: 0 4px 12px rgba(38,122,88, 0.35);
   }
 }
 
@@ -358,8 +358,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(229, 9, 20, 0.08);
-  color: #e50914;
+  background: rgba(38,122,88, 0.08);
+  color: #267A58;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -375,7 +375,7 @@ a {
   margin-bottom: 10px;
   line-height: 1.15;
 }
-.plan-title span { color: #e50914; }
+.plan-title span { color: #267A58; }
 .plan-subtitle {
   color: #64748b;
   max-width: 520px;
@@ -402,12 +402,12 @@ a {
   transition: all 0.25s ease;
   text-transform: capitalize;
 }
-.plan-tab:hover { border-color: #e50914; color: #e50914; }
+.plan-tab:hover { border-color: #267A58; color: #267A58; }
 .plan-tab.is-active {
-  background: #e50914;
+  background: #267A58;
   color: #fff;
-  border-color: #e50914;
-  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.28);
+  border-color: #267A58;
+  box-shadow: 0 6px 16px rgba(38,122,88, 0.28);
 }
 
 .plan-col { display: flex; min-width: 0; }
@@ -429,7 +429,7 @@ a {
 .plan-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13);
-  border-color: #e50914;
+  border-color: #267A58;
 }
 .plan-card-media {
   position: relative;
@@ -507,8 +507,8 @@ a {
  width: 18px;
  height: 18px;
  border-radius: 50%;
- background: rgba(229, 9, 20, 0.1);
- color: #e50914;
+ background: rgba(38,122,88, 0.1);
+ color: #267A58;
  display: inline-flex;
  align-items: center;
  justify-content: center;
@@ -552,9 +552,9 @@ a {
  cursor: pointer;
 }
 .btn-plan-primary {
- background: #e50914;
+ background: #267A58;
  color: #fff;
- box-shadow: 0 8px 18px rgba(229, 9, 20, 0.25);
+ box-shadow: 0 8px 18px rgba(38,122,88, 0.25);
 }
 .btn-plan-primary:hover {
  background: #b80f1a;
@@ -578,7 +578,7 @@ a {
  color: #128c4b;
 }
 .plan-link-all {
- color: #e50914;
+ color: #267A58;
  font-weight: 700;
  text-decoration: none;
  font-size: 0.95rem;
@@ -627,8 +627,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(229, 9, 20, 0.08);
-  color: #e50914;
+  background: rgba(38,122,88, 0.08);
+  color: #267A58;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -644,7 +644,7 @@ a {
   margin-bottom: 10px;
   line-height: 1.15;
 }
-.sec-title span { color: #e50914; }
+.sec-title span { color: #267A58; }
 .sec-subtitle {
   color: #64748b;
   max-width: 560px;
@@ -669,9 +669,9 @@ a {
   transition: all 0.3s ease;
 }
 .tkn-btn-primary {
-  background: #e50914;
+  background: #267A58;
   color: #fff;
-  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+  box-shadow: 0 8px 20px rgba(38,122,88, 0.3);
 }
 .tkn-btn-primary:hover { background: #b80f1a; color: #fff; transform: translateY(-2px); }
 .tkn-btn-glass {
@@ -682,8 +682,8 @@ a {
 .tkn-btn-glass:hover { background: rgba(255, 255, 255, 0.16); color: #fff; transform: translateY(-2px); }
 .tkn-btn-light {
   background: #fff;
-  color: #e50914;
-  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.18);
+  color: #267A58;
+  box-shadow: 0 8px 20px rgba(38,122,88, 0.18);
 }
 .tkn-btn-light:hover { background: #fef2f2; color: #b80f1a; transform: translateY(-2px); }
 .tkn-btn-dark {
@@ -696,7 +696,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #e50914;
+  color: #267A58;
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
@@ -720,7 +720,7 @@ a {
   display: block;
   line-height: 1.15;
 }
-.hero-stat strong i { color: #e50914; font-style: normal; }
+.hero-stat strong i { color: #267A58; font-style: normal; }
 .hero-stat span { font-size: 0.8rem; color: rgba(255, 255, 255, 0.62); }
 .hero-platforms {
   display: flex;
@@ -751,7 +751,7 @@ a {
   font-size: 0.82rem;
   font-weight: 700;
 }
-.hero-chip i { color: #e50914; font-size: 1.05rem; }
+.hero-chip i { color: #267A58; font-size: 1.05rem; }
 
 /* Categories accueil : grille centree, sans carte individuelle */
 .cat-cell {
@@ -795,10 +795,10 @@ a {
   display: block;
 }
 .cat-link:hover .cat-icon {
-  border-color: #e50914;
-  color: #e50914;
+  border-color: #267A58;
+  color: #267A58;
   transform: translateY(-3px);
-  box-shadow: 0 14px 26px rgba(229, 9, 20, 0.16);
+  box-shadow: 0 14px 26px rgba(38,122,88, 0.16);
 }
 .cat-img {
   width: 88px;
@@ -815,7 +815,7 @@ a {
   margin: 0;
   text-transform: capitalize;
 }
-.cat-link:hover .cat-title { color: #e50914; }
+.cat-link:hover .cat-title { color: #267A58; }
 
 /* Cartes produit - professionnelles */
 .prod-card {
@@ -833,7 +833,7 @@ a {
 .prod-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
-  border-color: #e50914;
+  border-color: #267A58;
 }
 .prod-card-media {
   position: relative;
@@ -856,7 +856,7 @@ a {
   top: 12px;
   left: 12px;
   z-index: 2;
-  background: #e50914;
+  background: #267A58;
   color: #fff;
   padding: 5px 12px;
   border-radius: 999px;
@@ -888,7 +888,7 @@ a {
   gap: 8px;
   margin-top: auto;
 }
-.prod-price strong { font-weight: 800; color: #e50914; font-size: 1.05rem; }
+.prod-price strong { font-weight: 800; color: #267A58; font-size: 1.05rem; }
 .prod-price s { color: #94a3b8; font-size: 0.82rem; }
 
 /* Services - professionnels */
@@ -905,15 +905,15 @@ a {
 }
 .ser-card:hover {
   transform: translateY(-5px);
-  border-color: #e50914;
+  border-color: #267A58;
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
 }
 .ser-card .ser-icon {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: rgba(229, 9, 20, 0.08);
-  color: #e50914;
+  background: rgba(38,122,88, 0.08);
+  color: #267A58;
   font-size: 1.6rem;
   display: flex;
   align-items: center;
@@ -921,7 +921,7 @@ a {
   margin: 0 auto 16px;
   transition: all 0.3s ease;
 }
-.ser-card:hover .ser-icon { background: #e50914; color: #fff; }
+.ser-card:hover .ser-icon { background: #267A58; color: #fff; }
 .ser-card h5 { font-weight: 700; font-size: 1rem; color: #0f172a; margin-bottom: 6px; }
 .ser-card p { color: #64748b; font-size: 0.85rem; margin: 0; line-height: 1.5; }
 

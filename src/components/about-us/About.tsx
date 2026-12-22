@@ -38,7 +38,7 @@ const About = () => {
               <div className="gi-about-detail">
                 <div className="section-title">
                   <h2>
-                    Qui sommes-<span style={{ color: "#e50914" }}>nous ?</span>
+                    Qui sommes-<span style={{ color: "#267A58" }}>nous ?</span>
                   </h2>
                   <p>
                     Nous sommes là pour vous offrir les meilleurs produits et services.
@@ -46,7 +46,7 @@ const About = () => {
                   </p>
                 </div>
                 <p>
-                  <strong>Tkp Store</strong> est votre plateforme de confiance pour tous vos besoins.
+                  <strong>To Connect</strong> est votre plateforme de confiance pour tous vos besoins.
                   Que vous cherchiez des produits d'alimentation, des vêtements,
                   des chaussures, des accessoires ou des articles de косmétique,
                   nous avons tout ce qu'il vous faut.
@@ -63,7 +63,7 @@ const About = () => {
                 </p>
                 <p>
                   Découvrez notre large gamme de produits et laissez-vous tenter
-                  par nos offres exclusives. Bienvenue chez <strong>Tkp Store</strong> -
+                  par nos offres exclusives. Bienvenue chez <strong>To Connect</strong> -
                   votre partenaire au quotidien.
                 </p>
               </div>

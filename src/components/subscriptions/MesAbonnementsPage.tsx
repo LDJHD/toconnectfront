@@ -14,7 +14,7 @@ import Link from "next/link";
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3333";
 
 // Couleur unifiée de la marque (design system v2)
-const getPlatformColor = (_plateforme: string) => "#e50914";
+const getPlatformColor = (_plateforme: string) => "#267A58";
 
 function MesAbonnementsPage() {
   const [email, setEmail] = useState("");
@@ -177,7 +177,7 @@ function MesAbonnementsPage() {
               <div style={{ maxWidth: "500px", margin: "0 auto" }}>
                 <div className="text-center" style={{ marginBottom: "30px" }}>
                   <h2 style={{ fontWeight: 700, marginBottom: "10px" }}>
-                    Verifier mes <span style={{ color: "#e50914" }}>Abonnements</span>
+                    Verifier mes <span style={{ color: "#267A58" }}>Abonnements</span>
                   </h2>
                   <p style={{ color: "#666" }}>
                     {step === "email"
@@ -204,7 +204,7 @@ function MesAbonnementsPage() {
                       disabled={loading}
                       style={{
                         width: "100%",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         border: "none",
                         padding: "14px",
@@ -232,7 +232,7 @@ function MesAbonnementsPage() {
                       Code envoye a <strong>{email}</strong>
                       <a
                         onClick={() => { setStep("email"); setCode(""); }}
-                        style={{ float: "right", color: "#e50914", cursor: "pointer", fontSize: "0.85rem" }}
+                        style={{ float: "right", color: "#267A58", cursor: "pointer", fontSize: "0.85rem" }}
                       >
                         Modifier
                       </a>
@@ -261,7 +261,7 @@ function MesAbonnementsPage() {
                       disabled={loading || code.length < 6}
                       style={{
                         width: "100%",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         border: "none",
                         padding: "14px",
@@ -283,7 +283,7 @@ function MesAbonnementsPage() {
                       ) : (
                         <a
                           onClick={handleRequestCode}
-                          style={{ color: "#e50914", cursor: "pointer", fontWeight: 600 }}
+                          style={{ color: "#267A58", cursor: "pointer", fontWeight: 600 }}
                         >
                           Renvoyer le code
                         </a>
@@ -323,7 +323,7 @@ function MesAbonnementsPage() {
                     <Link
                       href="/abonnements"
                       style={{
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         padding: "10px 25px",
                         borderRadius: "30px",
@@ -375,7 +375,7 @@ function MesAbonnementsPage() {
                       style={{
                         padding: "8px 14px",
                         borderRadius: "10px",
-                        border: moyenPaiementRenouvellement === "geniuspay" ? "2px solid #e50914" : "1px solid #ddd",
+                        border: moyenPaiementRenouvellement === "geniuspay" ? "2px solid #267A58" : "1px solid #ddd",
                         background: moyenPaiementRenouvellement === "geniuspay" ? "#fff6f6" : "#fff",
                         color: "#333",
                         fontWeight: 600,
@@ -400,7 +400,7 @@ function MesAbonnementsPage() {
                       href="/abonnements"
                       style={{
                         display: "inline-block",
-                        background: "#e50914",
+                        background: "#267A58",
                         color: "#fff",
                         padding: "12px 30px",
                         borderRadius: "30px",
@@ -505,7 +505,7 @@ function MesAbonnementsPage() {
                                 <span style={{ fontSize: "0.85rem", color: "#666" }}>
                                   Expire le
                                 </span>
-                                <span style={{ fontWeight: 700, color: active ? "#e50914" : "#e74c3c" }}>
+                                <span style={{ fontWeight: 700, color: active ? "#267A58" : "#e74c3c" }}>
                                   {dateFin.toLocaleDateString("fr-FR")}
                                 </span>
                               </div>
@@ -516,7 +516,7 @@ function MesAbonnementsPage() {
                                 style={{
                                   width: "100%",
                                   marginTop: "12px",
-                                  background: "#e50914",
+                                  background: "#267A58",
                                   color: "#fff",
                                   border: "none",
                                   padding: "11px",

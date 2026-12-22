@@ -28,7 +28,7 @@ const QuickViewModal = ({ show, onClose, product }: any) => {
                 </div>
                 <div className="col-md-6">
                   <h4 style={{ fontWeight: 700 }}>{product.nom}</h4>
-                  <p style={{ color: "#e50914", fontSize: "1.3rem", fontWeight: 700 }}>
+                  <p style={{ color: "#267A58", fontSize: "1.3rem", fontWeight: 700 }}>
                     {Number(product.prix).toLocaleString("fr-FR")} F
                   </p>
                   <p style={{ color: "#666" }}>{product.description}</p>

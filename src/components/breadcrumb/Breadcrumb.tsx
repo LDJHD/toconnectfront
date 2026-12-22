@@ -1,34 +1,27 @@
 import Link from "next/link";
 import React from "react";
-import { Col,Row } from "react-bootstrap";
 
-const Breadcrumb = ({ title }) => {
+type Crumb = { label: string; href?: string };
+
+/** En-tête de page (fil d'Ariane + titre). Conserve l'API historique `title`. */
+const Breadcrumb = ({ title, subtitle, crumbs }: { title: string; subtitle?: string; crumbs?: Crumb[] }) => {
+  const trail: Crumb[] = crumbs || [{ label: title }];
   return (
-    <>
-      <div className="gi-breadcrumb m-b-40">
-        <div className="container">
-          <Row>
-            <Col>
-              <Row className="gi_breadcrumb_inner">
-                <Col md={6} sm={12}>
-                  <h2 className="gi-breadcrumb-title">{title}</h2>
-                </Col>
-                <Col md={6} sm={12}>
-                  {/* <!-- gi-breadcrumb-list start --> */}
-                  <ul className="gi-breadcrumb-list">
-                    <li className="gi-breadcrumb-item">
-                      <Link href="/">Home</Link>
-                    </li>
-                    <li className="gi-breadcrumb-item active">{title}</li>
-                  </ul>
-                  {/* <!-- gi-breadcrumb-list end --> */}
-                </Col>
-              </Row>
-            </Col>
-          </Row>
-        </div>
+    <div className="tc-pagehero">
+      <div className="tc-container">
+        <nav className="tc-crumbs" aria-label="Fil d'Ariane">
+          <Link href="/">Accueil</Link>
+          {trail.map((c, i) => (
+            <React.Fragment key={i}>
+              <span aria-hidden>/</span>
+              {c.href ? <Link href={c.href}>{c.label}</Link> : <span style={{ color: "var(--tc-ink)" }}>{c.label}</span>}
+            </React.Fragment>
+          ))}
+        </nav>
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
       </div>
-    </>
+    </div>
   );
 };
 

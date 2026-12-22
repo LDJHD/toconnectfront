@@ -1,9 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import MesAbonnementsPage from "@/components/subscriptions/MesAbonnementsPage";
-
-const page = () => {
-  return <MesAbonnementsPage />;
-};
-
-export default page;
+export default function Page() {
+  redirect("/compte/abonnements");
+}

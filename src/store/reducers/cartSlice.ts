@@ -8,6 +8,9 @@ export interface CartItem {
   image: string;
   category?: string;
   quantity: number;
+  /** Présent pour un pack composé (id panier = -packId pour éviter toute collision avec un article). */
+  packId?: number;
+  stock?: number;
 }
 
 export interface CartState {
@@ -46,6 +49,7 @@ export const cartSlice = createSlice({
       const existing = state.items.find((item) => item.id === action.payload.id);
       if (existing) {
         existing.quantity += action.payload.quantity || 1;
+        if (existing.stock && existing.quantity > existing.stock) existing.quantity = existing.stock;
       } else {
         state.items.push(action.payload);
       }
@@ -60,7 +64,7 @@ export const cartSlice = createSlice({
       const { id, quantity } = action.payload;
       const item = state.items.find((item) => item.id === id);
       if (item) {
-        item.quantity = quantity;
+        item.quantity = Math.max(1, quantity);
       }
     },
     clearCart(state) {

@@ -71,7 +71,7 @@ const SidebarCart = ({ closeCart, isCartOpen }: any) => {
                       <button
                         onClick={() => handleRemove(item.id)}
                         className="remove"
-                        style={{ background: "none", border: "none", color: "#e50914", cursor: "pointer", padding: 0, marginTop: "4px" }}
+                        style={{ background: "none", border: "none", color: "#267A58", cursor: "pointer", padding: 0, marginTop: "4px" }}
                       >
                         ×
                       </button>
@@ -92,7 +92,7 @@ const SidebarCart = ({ closeCart, isCartOpen }: any) => {
                     </tr>
                     <tr>
                       <td className="text-left" style={{ fontWeight: 700 }}>Total :</td>
-                      <td className="text-right primary-color" style={{ fontWeight: 700, color: "#e50914" }}>
+                      <td className="text-right primary-color" style={{ fontWeight: 700, color: "#267A58" }}>
                         {subTotal.toLocaleString("fr-FR")} F
                       </td>
                     </tr>

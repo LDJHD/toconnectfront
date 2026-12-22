@@ -1,14 +1,7 @@
-import CheckOut from '@/components/login/CheckOut'
+import CheckOut from "@/components/login/CheckOut";
 
-const page = () => {
-    return (
-        <>
+export const metadata = { title: "Finaliser ma commande" };
 
-
-            <CheckOut />
-
-        </>
-    )
+export default function Page() {
+  return <CheckOut />;
 }
-
-export default page

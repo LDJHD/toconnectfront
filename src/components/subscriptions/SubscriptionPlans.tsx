@@ -77,7 +77,7 @@ function SubscriptionPlans() {
         {/* Grille des plans */}
         {loading ? (
           <div className="text-center" style={{ padding: "60px 0" }}>
-            <div className="spinner-border" role="status" style={{ color: "#e50914" }}>
+            <div className="spinner-border" role="status" style={{ color: "#267A58" }}>
               <span className="visually-hidden">Chargement...</span>
             </div>
           </div>
@@ -124,7 +124,7 @@ function SubscriptionPlans() {
                           </Link>
                           <Link
                             href={`https://wa.me/22967357728?text=${encodeURIComponent(
-                              `Bonjour, je souhaite souscrire à l'abonnement ${plan.nom} sur TO CONNECT TV`
+                              `Bonjour, je souhaite souscrire à l'abonnement ${plan.nom} sur To Connect`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"

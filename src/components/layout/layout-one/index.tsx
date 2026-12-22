@@ -1,54 +1,33 @@
 "use client";
-import Footer from "./Footer";
-import Header from "./Header";
-import Toastify from "../../toast-popup/Toastify";
+
 import { useEffect } from "react";
+import { FaWhatsapp } from "react-icons/fa";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import Toastify from "../../toast-popup/Toastify";
+import VisitorServiceModal from "@/components/common/VisitorServiceModal";
+import { waLink } from "@/lib/brand";
 
-function LayoutOne({ children }) {
+function LayoutOne({ children }: { children: React.ReactNode }) {
+  // Feuille du template conservée pour les pages historiques (composer pack, FAQ…).
   useEffect(() => {
-    const cssFilePath = "/assets/css/demo-1.css";
     const link = document.createElement("link");
-    link.href = cssFilePath;
+    link.href = "/assets/css/demo-1.css";
     link.rel = "stylesheet";
-    document.head.appendChild(link);
-
-    return () => {
-      document.head.removeChild(link);
-    };
+    document.head.prepend(link);
+    return () => { document.head.removeChild(link); };
   }, []);
 
   return (
     <>
-      <Header />
-      {children}
-      <a
-        href="https://wa.me/22967357728"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Contacter sur WhatsApp"
-        title="Contacter sur WhatsApp"
-        style={{
-          position: "fixed",
-          right: "18px",
-          bottom: "22px",
-          width: "56px",
-          height: "56px",
-          borderRadius: "999px",
-          background: "#25D366",
-          color: "#fff",
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 8px 22px rgba(0,0,0,0.22)",
-          zIndex: 1200,
-          textDecoration: "none",
-          fontSize: "28px",
-        }}
-      >
-        <i className="fi fi-brands-whatsapp" />
+      <SiteHeader />
+      <main>{children}</main>
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="tc-wa-float" aria-label="Contacter sur WhatsApp" title="Contacter sur WhatsApp">
+        <FaWhatsapp />
       </a>
-      <Footer />
+      <SiteFooter />
       <Toastify />
+      <VisitorServiceModal />
     </>
   );
 }

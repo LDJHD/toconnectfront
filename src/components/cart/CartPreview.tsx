@@ -45,7 +45,7 @@ const CartPreview = () => {
   if (loading) {
     return (
       <div style={{ textAlign: "center", padding: "60px 0" }}>
-        <div className="spinner-border" style={{ color: "#e50914" }} />
+        <div className="spinner-border" style={{ color: "#267A58" }} />
         <p style={{ marginTop: "15px", color: "#666" }}>Chargement du panier...</p>
       </div>
     );
@@ -55,7 +55,7 @@ const CartPreview = () => {
     return (
       <div style={{ textAlign: "center", padding: "60px 0" }}>
         <h4>Lien invalide ou expiré</h4>
-        <Link href="/boutique/" style={{ color: "#e50914" }}>
+        <Link href="/boutique/" style={{ color: "#267A58" }}>
           Retour à la boutique
         </Link>
       </div>
@@ -122,7 +122,7 @@ const CartPreview = () => {
 
               <div style={{ borderTop: "2px solid #eee", marginTop: "20px", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "1.1rem", fontWeight: 600 }}>Total</span>
-                <span style={{ fontSize: "1.4rem", fontWeight: 700, color: "#e50914" }}>
+                <span style={{ fontSize: "1.4rem", fontWeight: 700, color: "#267A58" }}>
                   {Number(total).toLocaleString("fr-FR")} F
                 </span>
               </div>
@@ -132,9 +132,9 @@ const CartPreview = () => {
                   href="/boutique/"
                   style={{
                     padding: "12px 24px",
-                    border: "2px solid #e50914",
+                    border: "2px solid #267A58",
                     borderRadius: "8px",
-                    color: "#e50914",
+                    color: "#267A58",
                     fontWeight: 700,
                     textDecoration: "none",
                   }}
@@ -145,7 +145,7 @@ const CartPreview = () => {
                   href="/checkout/"
                   style={{
                     padding: "12px 24px",
-                    background: "#e50914",
+                    background: "#267A58",
                     borderRadius: "8px",
                     color: "#fff",
                     fontWeight: 700,

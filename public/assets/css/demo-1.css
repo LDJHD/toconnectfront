@@ -387,7 +387,7 @@ button {
   font-weight: 600;
   text-decoration: none;
   color: #4b5966;
-  border: 1px solid #5caf90;
+  border: 1px solid #267A58;
   position: relative;
   border-radius: 5px;
 }
@@ -400,7 +400,7 @@ button {
 .gi-btn {
   -webkit-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
-  background-color: #5caf90;
+  background-color: #267A58;
   color: #fff;
 }
 .gi-btn:hover {
@@ -415,7 +415,7 @@ button {
   border: 0;
 }
 .gi-btn-1:hover {
-  background-color: #5caf90;
+  background-color: #267A58;
   color: #fff;
 }
 
@@ -425,7 +425,7 @@ button {
   padding: 10px 15px;
   font-size: 14px;
   font-weight: 500;
-  background-color: #5caf90;
+  background-color: #267A58;
   color: #fff !important;
   text-align: center;
   border-radius: 5px;
@@ -512,7 +512,7 @@ input {
 
 .main-bg {
   height: 100%;
-  background: #5caf90;
+  background: #267A58;
 }
 
 .gi-row {
@@ -556,7 +556,7 @@ input {
   font-family: "Manrope", sans-serif;
 }
 .section-title .section-detail h2 span {
-  color: #5caf90;
+  color: #267A58;
 }
 .section-title .section-detail p {
   max-width: 400px;
@@ -590,10 +590,10 @@ input {
   color: #777;
 }
 .section-title .title-link a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .section-title .title-link a:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .section-title-2 {
@@ -628,7 +628,7 @@ input {
   line-height: 1;
 }
 .section-title-2 h2 span {
-  color: #5caf90;
+  color: #267A58;
 }
 .section-title-2 p {
   max-width: 400px;
@@ -670,7 +670,7 @@ input {
   line-height: 1;
 }
 .section-title-3 h2 span {
-  color: #5caf90;
+  color: #267A58;
 }
 .section-title-3 p {
   max-width: 400px;
@@ -791,7 +791,7 @@ section {
   width: 30px;
   height: 30px;
   border-radius: 100%;
-  border: 1px solid #5caf90;
+  border: 1px solid #267A58;
   -webkit-transition: all 200ms ease-out;
   transition: all 200ms ease-out;
   position: fixed;
@@ -809,7 +809,7 @@ section {
   width: 5px;
   height: 5px;
   border-radius: 100%;
-  background-color: #5caf90;
+  background-color: #267A58;
   position: fixed;
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
@@ -822,7 +822,7 @@ section {
 .gi-hover-cursor {
   width: 50px;
   height: 50px;
-  background-color: #5caf90;
+  background-color: #267A58;
   border: 0;
   opacity: 0.5;
   z-index: 9999;
@@ -939,7 +939,7 @@ i.gicon.gi-star.fill {
   background-color: #fff;
   font-size: 14px;
   color: #4b5966;
-  border-bottom: 5px solid #5caf90;
+  border-bottom: 5px solid #267A58;
   border-radius: 5px;
   display: block;
   -webkit-box-shadow: 2px 2px 15px 0 rgba(0, 0, 0, 0.07);
@@ -953,7 +953,7 @@ i.gicon.gi-star.fill {
 .gi-wish-notify a,
 .gi-compare-notify a,
 .gi-cart-notify a {
-  color: #5caf90;
+  color: #267A58;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1019,7 +1019,7 @@ i.gicon.gi-star.fill {
 }
 .gi-pro-pagination ul li a:hover {
   color: #fff;
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 .gi-pro-pagination ul li a:hover i {
   color: #fff;
@@ -1028,7 +1028,7 @@ i.gicon.gi-star.fill {
   width: auto;
   padding: 0 13px;
   color: #fff;
-  background-color: #5caf90;
+  background-color: #267A58;
   line-height: 30px;
 }
 .gi-pro-pagination ul li a.next i {
@@ -1042,7 +1042,7 @@ i.gicon.gi-star.fill {
 }
 .gi-pro-pagination ul li a.active {
   color: #fff;
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 
 /** Back to top button **/
@@ -1171,7 +1171,7 @@ i.gicon.gi-star.fill {
   border: 3px solid #fff !important;
 }
 .gi-side-cart::-webkit-scrollbar-thumb:hover {
-  background-color: #5caf90 !important;
+  background-color: #267A58 !important;
 }
 .gi-side-cart .text-right {
   font-weight: 700;
@@ -1527,9 +1527,9 @@ i.gicon.gi-star.fill {
   color: #fff;
 }
 .quickview-pro-content .gi-pro-variation .gi-pro-variation-content ul li.active {
-  background-color: #5caf90 !important;
+  background-color: #267A58 !important;
   color: #fff !important;
-  border-color: #5caf90 !important;
+  border-color: #267A58 !important;
 }
 .quickview-pro-content .gi-pro-variation .gi-pro-variation-content ul li.active a {
   color: #fff;
@@ -1910,7 +1910,7 @@ Tools sidebar
   border: 3px solid #fff !important;
 }
 .gi-tools-sidebar .gi-tools-detail::-webkit-scrollbar-thumb:hover {
-  background-color: #5caf90 !important;
+  background-color: #267A58 !important;
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block h3 {
   margin: 15px 0;
@@ -1968,7 +1968,7 @@ Tools sidebar
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-rtl .gi-tools-item img:hover,
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-dark .gi-tools-item img:hover {
-  border: 1px solid #5caf90;
+  border: 1px solid #267A58;
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-rtl .active-mode,
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-dark .active-mode {
@@ -1977,7 +1977,7 @@ Tools sidebar
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-rtl .active-mode img,
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-dark .active-mode img {
-  border-color: #5caf90;
+  border-color: #267A58;
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-rtl .gi-tools-item.active,
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-dark .gi-tools-item.active {
@@ -2008,7 +2008,7 @@ Tools sidebar
 }
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-rtl .gi-tools-item.active img,
 .gi-tools-sidebar .gi-tools-detail .gi-tools-block .gi-tools-dark .gi-tools-item.active img {
-  border-color: #5caf90;
+  border-color: #267A58;
 }
 
 .active-variant {
@@ -2034,7 +2034,7 @@ Tools sidebar
 }
 
 .color-primary {
-  background: #5caf90;
+  background: #267A58;
 }
 
 .color-1 {
@@ -2112,7 +2112,7 @@ Tools sidebar
 }
 .bootstrap-select .dropdown-menu .dropdown-item.active,
 .bootstrap-select .dropdown-menu .dropdown-item:active {
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 .bootstrap-select .dropdown-menu .dropdown-item.active span,
 .bootstrap-select .dropdown-menu .dropdown-item:active span {
@@ -2124,7 +2124,7 @@ Tools sidebar
 .bootstrap-select .bs-actionsbox .btn-group button {
   width: 50%;
   font-size: 12px;
-  color: #5caf90;
+  color: #267A58;
   font-weight: 500;
   border: 1px solid #eee;
 }
@@ -2166,7 +2166,7 @@ Tools sidebar
   color: #fff;
 }
 .header-top-right-inner > div a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .header-top-social ul {
@@ -2203,7 +2203,7 @@ Tools sidebar
   color: #777;
 }
 .header-top-social ul li:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-social ul li.list-inline-item:not(:last-child) {
   margin-right: 15px;
@@ -2217,7 +2217,7 @@ Tools sidebar
   font-weight: 400;
 }
 .gi-help:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .header-top-lan-curr {
@@ -2253,10 +2253,10 @@ Tools sidebar
   display: none;
 }
 .header-top-lan-curr .dropdown .dropdown-toggle:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr .dropdown .dropdown-toggle:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr .dropdown .dropdown-menu {
   margin: 0;
@@ -2287,10 +2287,10 @@ Tools sidebar
   background: transparent;
 }
 .header-top-lan-curr .dropdown .dropdown-menu .dropdown-item:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr .dropdown .dropdown-menu li.active .dropdown-item {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .header-top-lan-curr.dropdown .dropdown-toggle {
@@ -2322,10 +2322,10 @@ Tools sidebar
   display: none;
 }
 .header-top-lan-curr.dropdown .dropdown-toggle:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr.dropdown .dropdown-toggle:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr.dropdown .dropdown-menu {
   margin: 0;
@@ -2356,10 +2356,10 @@ Tools sidebar
   background: transparent;
 }
 .header-top-lan-curr.dropdown .dropdown-menu .dropdown-item:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .header-top-lan-curr.dropdown .dropdown-menu li.active .dropdown-item {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .gi-header-bottom {
@@ -2459,7 +2459,7 @@ Tools sidebar
 }
 .gi-header-bottons .gi-acc-drop .gi-dropdown-menu a:hover {
   background: transparent;
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-header-bottons .gi-header-btn {
   -webkit-transition: all 0.3s ease-in-out;
@@ -2556,16 +2556,16 @@ Tools sidebar
   opacity: 0.8;
 }
 .gi-header-bottons .gi-header-btn:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-header-bottons .gi-header-btn:hover .gi-header-count {
   color: #f8f8fb;
 }
 .gi-header-bottons .gi-header-btn:hover .gi-btn-title {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-header-bottons .gi-header-btn:hover .header_svg {
-  fill: #5caf90;
+  fill: #267A58;
 }
 .gi-header-bottons .gi-header-btn i {
   font-size: 24px;
@@ -2676,13 +2676,13 @@ div#gi-main-menu-desk {
   display: flex;
 }
 .gi-main-menu ul li:hover > a {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li:hover > a:after {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li:hover > a .svg_img path {
-  fill: #5caf90;
+  fill: #267A58;
 }
 .gi-main-menu ul li .mega-menu {
   -webkit-transition: all 0.3s ease-in-out;
@@ -2710,7 +2710,7 @@ div#gi-main-menu-desk {
   margin-right: 30px;
 }
 .gi-main-menu ul li .mega-menu li .mega-block li.menu_title a {
-  color: #5caf90;
+  color: #267A58;
   font-size: 15px;
   font-weight: 500;
   display: block;
@@ -2720,7 +2720,7 @@ div#gi-main-menu-desk {
   height: auto;
 }
 .gi-main-menu ul li .mega-menu li .mega-block li.menu_title a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li .mega-menu li .mega-block li {
   border: 0 !important;
@@ -2737,7 +2737,7 @@ div#gi-main-menu-desk {
   height: auto;
 }
 .gi-main-menu ul li .mega-menu li .mega-block li a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li .mega-menu ul.gi-main-banner {
   margin-top: 20px;
@@ -2789,10 +2789,10 @@ div#gi-main-menu-desk {
   padding-bottom: 5px;
 }
 .gi-main-menu ul li.dropdown ul li.active a {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li.active a i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li {
   padding: 0;
@@ -2800,10 +2800,10 @@ div#gi-main-menu-desk {
   display: block;
 }
 .gi-main-menu ul li.dropdown ul li:hover > a {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li:hover > a i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li a {
   -webkit-transition: all 0.3s ease-in-out;
@@ -2826,10 +2826,10 @@ div#gi-main-menu-desk {
           align-items: center;
 }
 .gi-main-menu ul li.dropdown ul li a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li a:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu ul li.dropdown ul li a i {
   -webkit-transition: all 0.3s ease-in-out;
@@ -2879,14 +2879,14 @@ div#gi-main-menu-desk {
           transform: rotate(90deg);
 }
 .gi-main-menu ul li.active > a {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu > ul > li:hover > a:before {
-  background: #5caf90;
+  background: #267A58;
   width: 100%;
 }
 .gi-main-menu > ul > li:hover > a i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-main-menu > ul > li > a:before {
   content: "";
@@ -2902,7 +2902,7 @@ div#gi-main-menu-desk {
   transition: all 0.3s ease 0s;
 }
 .gi-main-menu > ul > li.active > a:before {
-  background: #5caf90;
+  background: #267A58;
   width: 100%;
 }
 
@@ -2949,7 +2949,7 @@ div#gi-main-menu-desk {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  background-color: #5caf90;
+  background-color: #267A58;
   border-radius: 5px;
   cursor: pointer;
 }
@@ -3049,11 +3049,11 @@ div#gi-main-menu-desk {
   line-height: 0;
 }
 .gi-location-block .gi-location-dropdown .loc-grid .loc-list:hover {
-  color: #5caf90;
-  border: 1px solid #5caf90;
+  color: #267A58;
+  border: 1px solid #267A58;
 }
 .gi-location-block .gi-location-dropdown .loc-grid .loc-list:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-location-block .gi-location-dropdown li.show a {
   text-align: center;
@@ -3102,7 +3102,7 @@ div#gi-main-menu-desk {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  background-color: #5caf90;
+  background-color: #267A58;
   border-radius: 5px;
   cursor: pointer;
 }
@@ -3196,14 +3196,14 @@ div#gi-main-menu-desk {
   line-height: 0;
 }
 .gi-cat-dropdown .gi-cat-tab button.active {
-  color: #5caf90;
+  color: #267A58;
   background-color: #fff;
-  border-color: #5caf90;
+  border-color: #267A58;
   -webkit-box-shadow: 2px 2px 15px 0 rgba(0, 0, 0, 0.07);
           box-shadow: 2px 2px 15px 0 rgba(0, 0, 0, 0.07);
 }
 .gi-cat-dropdown .gi-cat-tab button.active i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-cat-dropdown .gi-cat-tab .tab-content {
   -webkit-transition: all 0.3s ease-in-out;
@@ -3211,7 +3211,7 @@ div#gi-main-menu-desk {
   width: 100%;
 }
 .gi-cat-dropdown .gi-cat-tab .tab-content .gi-col-title {
-  color: #5caf90;
+  color: #267A58;
   font-size: 15px;
   font-weight: 500;
   line-height: 30px;
@@ -3240,7 +3240,7 @@ div#gi-main-menu-desk {
   height: auto;
 }
 .gi-cat-dropdown .gi-cat-tab .tab-content .tab-list li a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .header-search {
@@ -3416,7 +3416,7 @@ body.gi-menu-open:before {
   border: 3px solid #fff !important;
 }
 .gi-mobile-menu::-webkit-scrollbar-thumb:hover {
-  background-color: #5caf90 !important;
+  background-color: #267A58 !important;
 }
 .gi-mobile-menu .gi-menu-title {
   width: 100%;
@@ -3813,7 +3813,7 @@ body.gi-menu-open:before {
   padding: 0;
   font-weight: 400;
   font-size: 16px;
-  color: #5caf90;
+  color: #267A58;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -3839,7 +3839,7 @@ body.gi-menu-open:before {
   font-weight: 400;
 }
 .gi-footer .footer-top .gi-footer-widget .gi-footer-links .gi-footer-link a:hover {
-  color: #5caf90;
+  color: #267A58;
   opacity: 1;
 }
 .gi-footer .footer-top .gi-footer-contact .gi-footer-widget .gi-footer-links li:first-child {
@@ -3909,7 +3909,7 @@ body.gi-menu-open:before {
 
 .svg_img.foo_svg {
   height: 25px;
-  color: #5caf90;
+  color: #267A58;
   width: auto;
 }
 
@@ -3953,7 +3953,7 @@ body.gi-menu-open:before {
   font-weight: 300;
 }
 .footer-bottom .gi-copy a {
-  color: #5caf90;
+  color: #267A58;
 }
 .footer-bottom .gi-copy .site-name:hover {
   color: #4b5966;
@@ -4175,7 +4175,7 @@ body.gi-menu-open:before {
   transition: all 0.3s ease-in-out;
   font-size: 40px;
   margin: 10px 0;
-  color: #5caf90;
+  color: #267A58;
   line-height: 0;
 }
 .gi-category .gi-category-block .gi-cat-box .gi-cat-icon img,
@@ -4211,7 +4211,7 @@ body.gi-menu-open:before {
   position: absolute;
   top: 0;
   right: 0;
-  background: #5caf90;
+  background: #267A58;
   color: #fff;
   font-size: 12px;
   font-weight: 600;
@@ -4284,10 +4284,10 @@ body.gi-menu-open:before {
   font-weight: 500;
 }
 .gi-pro-tab-nav .nav-item .nav-link:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-pro-tab-nav .nav-item .nav-link.active {
-  color: #5caf90;
+  color: #267A58;
 }
 
 .gi-products .gi-product-slider .owl-stage, .gi-products .gi-product-slider .slick-track {
@@ -4421,7 +4421,7 @@ body.gi-menu-open:before {
   border-radius: 5px;
 }
 .gi-product-inner .gi-pro-image .flags span.new {
-  background: #5caf90;
+  background: #267A58;
 }
 .gi-product-inner .gi-pro-image .percentage {
   position: absolute;
@@ -4444,7 +4444,7 @@ body.gi-menu-open:before {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 .gi-product-inner .gi-pro-image .gi-pro-actions {
   -webkit-transition: all 0.3s ease-in-out;
@@ -4493,7 +4493,7 @@ body.gi-menu-open:before {
   border-radius: 5px;
 }
 .gi-product-inner .gi-pro-image .gi-pro-actions .gi-btn-group:hover {
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 .gi-product-inner .gi-pro-image .gi-pro-actions .gi-btn-group:hover i {
   color: #fff;
@@ -4505,7 +4505,7 @@ body.gi-menu-open:before {
   line-height: 10px;
 }
 .gi-product-inner .gi-pro-image .gi-pro-actions .wishlist.active, .gi-product-inner .gi-pro-image .gi-pro-actions .compare.active {
-  background-color: #5caf90;
+  background-color: #267A58;
 }
 .gi-product-inner .gi-pro-image .gi-pro-actions .wishlist.active i, .gi-product-inner .gi-pro-image .gi-pro-actions .compare.active i {
   color: #fff;
@@ -4580,7 +4580,7 @@ body.gi-menu-open:before {
   font-family: "Poppins, sans-serif";
 }
 .gi-product-inner .gi-pro-content .gi-pro-title a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-product-inner .gi-pro-content .gi-info {
   display: none;
@@ -4706,14 +4706,14 @@ body.gi-menu-open:before {
   font-weight: 400;
 }
 .gi-pro-variation .gi-pro-variation-inner.gi-pro-variation-size .gi-pro-variation-content li:hover {
-  background-color: #5caf90;
+  background-color: #267A58;
   color: #fff;
-  border-color: #5caf90;
+  border-color: #267A58;
 }
 .gi-pro-variation .gi-pro-variation-inner.gi-pro-variation-size .gi-pro-variation-content li.active {
-  background-color: #5caf90 !important;
+  background-color: #267A58 !important;
   color: #fff !important;
-  border-color: #5caf90 !important;
+  border-color: #267A58 !important;
 }
 
 button.btn-close.qty_close {
@@ -4919,7 +4919,7 @@ i.gicon.gi-star.fill {
 }
 .gi-blog .blog-info .detail label a:hover,
 .gi-blog-section .blog-info .detail label a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-blog .blog-info .detail h3,
 .gi-blog-section .blog-info .detail h3 {
@@ -4957,11 +4957,11 @@ i.gicon.gi-star.fill {
 .gi-blog .blog-info .detail .more-info a:hover,
 .gi-blog-section .blog-info .detail .more-info a:hover {
   background: #fff;
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-blog .blog-info .detail .more-info a:hover i,
 .gi-blog-section .blog-info .detail .more-info a:hover i {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-blog .blog-info .detail .more-info a i,
 .gi-blog-section .blog-info .detail .more-info a i {
@@ -5107,11 +5107,11 @@ i.gicon.gi-star.fill {
   top: -1px;
   width: 18px;
   height: 18px;
-  border: 1px solid #5caf90;
+  border: 1px solid #267A58;
   content: "\f00c";
   position: absolute;
   display: none;
-  background: #5caf90;
+  background: #267A58;
   font-family: "gIcons";
   font-size: 10px;
   color: #fff;
@@ -5155,7 +5155,7 @@ i.gicon.gi-star.fill {
 }
 .gi-blogs-sidebar .gi-sidebar-block .gi-sidebar-block-item .gi-sidebar-block-detial a {
   font-size: 14px;
-  color: #5caf90;
+  color: #267A58;
 }
 
 /**  Single blog (Blog details)   **/
@@ -5171,7 +5171,7 @@ i.gicon.gi-star.fill {
   color: #999;
 }
 .gi-single-blog-item .single-blog-info .single-blog-detail label a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-single-blog-item .single-blog-info .single-blog-detail h3 {
   font-size: 22px;
@@ -5243,7 +5243,7 @@ i.gicon.gi-star.fill {
   font-size: 14px;
 }
 .gi-blog-comments .gi-single-comment-wrapper .gi-blog-comment-content .gi-blog-details-btn a {
-  color: #5caf90;
+  color: #267A58;
   font-size: 13px;
 }
 .gi-blog-comments .gi-blog-cmt-form .gi-blog-form input {
@@ -5407,7 +5407,7 @@ i.gicon.gi-star.fill {
 }
 .gi-ser-inner .gi-service-image i {
   font-size: 40px;
-  color: #5caf90;
+  color: #267A58;
   line-height: 0;
 }
 
@@ -5470,7 +5470,7 @@ i.gicon.gi-star.fill {
 .gi-hero .gi-main-content .gi-slider-content .gi-main-slider .gi-slider .gi-slide-content p {
   margin-bottom: 20px;
   font-size: 20px;
-  color: #5caf90;
+  color: #267A58;
   line-height: 1;
   letter-spacing: 0;
   font-weight: 500;
@@ -5622,7 +5622,7 @@ i.gicon.gi-star.fill {
 .gi-animated-banner .gi-bnr-detail h3 {
   margin-top: 15px;
   margin-bottom: 15px;
-  color: #5caf90;
+  color: #267A58;
   font-weight: 600;
   z-index: 2;
 }
@@ -5760,7 +5760,7 @@ i.gicon.gi-star.fill {
   height: 30px;
 }
 .gi-all-product-content .slick-arrow:hover:before {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-all-product-content .slick-arrow.slick-next {
   right: 0;
@@ -5872,7 +5872,7 @@ i.gicon.gi-star.fill {
   color: #999;
 }
 .gi-all-product-inner .gi-pro-content .gi-pro-stitle a:hover {
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-all-product-inner .gi-pro-content .gi-price {
   font-size: 14px;
@@ -5882,7 +5882,7 @@ i.gicon.gi-star.fill {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  color: #5caf90;
+  color: #267A58;
 }
 .gi-all-product-inner .gi-pro-content .gi-price span.new-price {
   color: #4b5966;
@@ -6365,7 +6365,7 @@ i.gicon.gi-star.fill {
 }
 
 .Toastify__toast-container .Toastify__progress-bar--wrp .Toastify__progress-bar--success {
-  background: #5caf90;
+  background: #267A58;
 }
 
 @media only screen and (min-width: 992px) {

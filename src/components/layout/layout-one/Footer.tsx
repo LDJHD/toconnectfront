@@ -27,11 +27,11 @@ function Footer() {
                         <img
                           src="/assets/img/logo/logo.png"
                           className="gi-footer-logo"
-                          alt="Tkp Store"
+                          alt="To Connect"
                           style={{ maxHeight: "40px" }}
                         />
-                        {/* <span style={{ fontSize: "1.05rem", fontWeight: 800, color: "#e50914", letterSpacing: "0.5px" }}>
-                          Tkp Store
+                        {/* <span style={{ fontSize: "1.05rem", fontWeight: 800, color: "#267A58", letterSpacing: "0.5px" }}>
+                          To Connect
                         </span> */}
                       </div>
                       <p className="gi-footer-detail">
@@ -267,8 +267,8 @@ function Footer() {
                     <div className="footer-bottom-copy">
                       <div className="gi-copy">
                         Copyright &copy; {new Date().getFullYear()}{" "}
-                        <Link className="site-name" href="/" style={{ color: "#e50914" }}>
-                          Tkp Store
+                        <Link className="site-name" href="/" style={{ color: "#267A58" }}>
+                          To Connect
                         </Link>{" "}
                         - Tous droits reserves.
                       </div>

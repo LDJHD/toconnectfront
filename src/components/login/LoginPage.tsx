@@ -1,13 +1,19 @@
 "use client";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Breadcrumb from "../breadcrumb/Breadcrumb";
-import { useRouter } from "next/navigation";
-import { Container, Form } from "react-bootstrap";
-import { showErrorToast, showSuccessToast } from "../toast-popup/Toastify";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useDispatch } from "react-redux";
+import { FiMail, FiArrowRight, FiCheckCircle, FiTv, FiShoppingBag, FiGift } from "react-icons/fi";
+import { showErrorToast, showSuccessToast } from "../toast-popup/Toastify";
 import { login } from "@/store/reducers/registrationSlice";
 import { authService } from "@/lib/services/auth";
+import { getUserSession, setUserSession } from "@/lib/session";
+import { apiError } from "@/lib/format";
+import { BRAND } from "@/lib/brand";
+
+// N'accepte que des chemins internes (évite les redirections ouvertes).
+const safeRedirect = (r: string | null) => (r && r.startsWith("/") && !r.startsWith("//") ? r : "/compte");
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -16,259 +22,116 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const router = useRouter();
+  const redirect = safeRedirect(useSearchParams().get("redirect"));
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const raw = localStorage.getItem("login_user");
-    const token = localStorage.getItem("auth_token");
-    if (raw && token) {
-      router.replace("/");
-    }
-  }, [router]);
+    if (getUserSession()) router.replace(redirect);
+  }, [router, redirect]);
 
   useEffect(() => {
-    if (countdown > 0) {
-      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-      return () => clearTimeout(timer);
-    }
+    if (countdown <= 0) return;
+    const t = setTimeout(() => setCountdown(countdown - 1), 1000);
+    return () => clearTimeout(t);
   }, [countdown]);
 
-  const handleRequestCode = async (e: any) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) {
-      showErrorToast("Veuillez entrer une adresse email valide");
-      return;
-    }
-
+  const requestCode = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const clean = email.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(clean)) return showErrorToast("Veuillez entrer une adresse email valide");
     setLoading(true);
     try {
-      await authService.requestCode(email);
-      showSuccessToast("Code de verification envoye a votre email !");
+      await authService.requestCode(clean);
+      setEmail(clean);
+      showSuccessToast("Code envoyé ! Vérifiez votre boîte mail (et les spams).");
       setStep("code");
+      setCode("");
       setCountdown(60);
-    } catch (err: any) {
-      const msg = err?.response?.data?.message || "Erreur lors de l'envoi du code";
-      showErrorToast(msg);
-    } finally {
-      setLoading(false);
-    }
+    } catch (err) {
+      showErrorToast(apiError(err, "Erreur lors de l'envoi du code"));
+    } finally { setLoading(false); }
   };
 
-  const handleVerifyCode = async (e: any) => {
+  const verify = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!code || code.length < 4) {
-      showErrorToast("Veuillez entrer le code de verification");
-      return;
-    }
-
+    if (code.trim().length < 4) return showErrorToast("Veuillez entrer le code reçu");
     setLoading(true);
     try {
-      const res = await authService.verifyCode(email, code);
+      const res = await authService.verifyCode(email, code.trim());
       const data = res.data || res;
-
-      // Store auth data
-      const userData = {
-        email,
-        token: data.token,
-        utilisateur: data.utilisateur || data.user,
-        ...data,
-      };
-      localStorage.setItem("login_user", JSON.stringify(userData));
-      localStorage.setItem("auth_token", data.token);
-
+      if (!data?.token) throw new Error("Réponse invalide");
+      const userData = { email, ...data, token: data.token, utilisateur: data.utilisateur || data.user };
+      setUserSession(userData);
       dispatch(login(userData));
-      showSuccessToast("Vous êtes bien connecté. Bienvenue sur Tkp Store !");
-      setTimeout(() => {
-        router.replace("/");
-      }, 1600);
-    } catch (err: any) {
-      const msg = err?.response?.data?.message || "Code invalide ou expire";
-      showErrorToast(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleResendCode = async () => {
-    if (countdown > 0) return;
-    setLoading(true);
-    try {
-      await authService.requestCode(email);
-      showSuccessToast("Nouveau code envoye !");
-      setCountdown(60);
-    } catch (err: any) {
-      showErrorToast("Erreur lors du renvoi du code");
-    } finally {
-      setLoading(false);
-    }
+      showSuccessToast(`Bienvenue sur ${BRAND.name} !`);
+      router.replace(redirect);
+    } catch (err) {
+      showErrorToast(apiError(err, "Code invalide ou expiré"));
+    } finally { setLoading(false); }
   };
 
   return (
-    <>
-      <Breadcrumb title={"Connexion"} />
-      <section className="gi-login padding-tb-40">
-        <Container>
-          <div className="section-title-2">
-            <h2 className="gi-title">
-              Connexion<span></span>
-            </h2>
-            <p>
-              {step === "email"
-                ? "Entrez votre email pour recevoir un code de verification"
-                : "Entrez le code de verification envoye a votre email"}
-            </p>
-          </div>
-          <div className="gi-login-content">
-            <div className="gi-login-box">
-              <div className="gi-login-wrapper">
-                <div className="gi-login-container">
-                  <div className="gi-login-form">
-                    {step === "email" ? (
-                      <Form onSubmit={handleRequestCode}>
-                        <span className="gi-login-wrap">
-                          <label>Adresse Email *</label>
-                          <Form.Group>
-                            <Form.Control
-                              type="email"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              placeholder="Entrez votre adresse email"
-                              required
-                              style={{ padding: "12px 15px", borderRadius: "10px" }}
-                            />
-                          </Form.Group>
-                        </span>
-                        <span className="gi-login-wrap gi-login-btn" style={{ marginTop: "24px" }}>
-                          <button
-                            className="gi-btn-1 btn"
-                            type="submit"
-                            disabled={loading}
-                            style={{
-                              background: "#e50914",
-                              border: "none",
-                              borderRadius: "10px",
-                              padding: "12px 30px",
-                              width: "100%",
-                              fontWeight: 600,
-                            }}
-                          >
-                            {loading ? (
-                              <span className="spinner-border spinner-border-sm me-2" role="status" />
-                            ) : null}
-                            Recevoir le code
-                          </button>
-                        </span>
-                      </Form>
-                    ) : (
-                      <Form onSubmit={handleVerifyCode}>
-                        <div
-                          style={{
-                            background: "#f0f8ff",
-                            padding: "12px 16px",
-                            borderRadius: "10px",
-                            marginBottom: "20px",
-                            fontSize: "0.9rem",
-                            color: "#333",
-                          }}
-                        >
-                          <i className="fi-rr-envelope" style={{ marginRight: "8px", color: "#e50914" }}></i>
-                          Code envoye a <strong>{email}</strong>
-                          <a
-                            onClick={() => { setStep("email"); setCode(""); }}
-                            style={{ float: "right", color: "#e50914", cursor: "pointer", fontSize: "0.85rem" }}
-                          >
-                            Modifier
-                          </a>
-                        </div>
+    <div className="tc-auth">
+      <div className="tc-auth__side">
+        <img src={BRAND.logoWhite} alt={BRAND.name} style={{ height: 34, width: "auto", alignSelf: "flex-start", position: "relative", zIndex: 1 }} />
+        <h2>Votre espace {BRAND.name}</h2>
+        <p>Retrouvez vos abonnements streaming, vos commandes et vos points fidélité au même endroit.</p>
+        <ul className="tc-auth__list">
+          <li><FiTv /> Identifiants et dates d'expiration de vos abonnements</li>
+          <li><FiShoppingBag /> Suivi de vos commandes en temps réel</li>
+          <li><FiGift /> Réductions fidélité appliquées automatiquement</li>
+          <li><FiCheckCircle /> Sans mot de passe : un code par email suffit</li>
+        </ul>
+      </div>
 
-                        <span className="gi-login-wrap">
-                          <label>Code de verification *</label>
-                          <Form.Group>
-                            <Form.Control
-                              type="text"
-                              value={code}
-                              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                              placeholder="Entrez le code a 6 chiffres"
-                              required
-                              maxLength={6}
-                              style={{
-                                padding: "15px",
-                                borderRadius: "10px",
-                                fontSize: "1.5rem",
-                                textAlign: "center",
-                                letterSpacing: "10px",
-                                fontWeight: 700,
-                              }}
-                            />
-                          </Form.Group>
-                        </span>
-
-                        <span className="gi-login-wrap gi-login-btn" style={{ marginTop: "24px" }}>
-                          <button
-                            className="gi-btn-1 btn"
-                            type="submit"
-                            disabled={loading || code.length < 6}
-                            style={{
-                              background: "#e50914",
-                              border: "none",
-                              borderRadius: "10px",
-                              padding: "12px 30px",
-                              width: "100%",
-                              fontWeight: 600,
-                              opacity: code.length < 6 ? 0.6 : 1,
-                            }}
-                          >
-                            {loading ? (
-                              <span className="spinner-border spinner-border-sm me-2" role="status" />
-                            ) : null}
-                            Verifier et se connecter
-                          </button>
-                        </span>
-
-                        <div className="text-center" style={{ marginTop: "15px" }}>
-                          {countdown > 0 ? (
-                            <span style={{ color: "#999", fontSize: "0.9rem" }}>
-                              Renvoyer le code dans {countdown}s
-                            </span>
-                          ) : (
-                            <a
-                              onClick={handleResendCode}
-                              style={{ color: "#e50914", cursor: "pointer", fontWeight: 600, fontSize: "0.9rem" }}
-                            >
-                              Renvoyer le code
-                            </a>
-                          )}
-                        </div>
-                      </Form>
-                    )}
-                  </div>
+      <div className="tc-auth__form">
+        <div className="tc-auth__box">
+          {step === "email" ? (
+            <form onSubmit={requestCode} noValidate>
+              <h1>Connexion</h1>
+              <p>Entrez votre email : nous vous envoyons un code de connexion à usage unique.</p>
+              <div className="tc-field">
+                <label className="tc-label" htmlFor="login-email">Adresse email</label>
+                <div style={{ position: "relative" }}>
+                  <FiMail style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--tc-subtle)" }} />
+                  <input id="login-email" type="email" autoComplete="email" autoFocus className="tc-input" style={{ paddingLeft: 40 }}
+                    placeholder="vous@exemple.com" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
               </div>
-            </div>
-            <div className="gi-login-box d-n-991">
-              <div className="gi-login-img">
-                <img
-                  src="/assets/img/logo/logo.png"
-                  alt="Tkp Store"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
+              <button type="submit" className="tc-btn tc-btn--primary tc-btn--block tc-btn--lg" disabled={loading}>
+                {loading ? <span className="spinner-border spinner-border-sm" /> : <>Recevoir mon code <FiArrowRight /></>}
+              </button>
+              <p style={{ fontSize: ".82rem", color: "var(--tc-muted)", marginTop: 20, textAlign: "center" }}>
+                Pas encore client ? Un compte est créé automatiquement à votre première connexion ou souscription. <Link href="/abonnements" className="tc-textlink">Voir les abonnements</Link>
+              </p>
+            </form>
+          ) : (
+            <form onSubmit={verify} noValidate>
+              <h1>Vérification</h1>
+              <p>Saisissez le code envoyé à votre adresse email.</p>
+              <div className="tc-notice">
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}><FiMail /> {email}</span>
+                <button type="button" className="tc-textlink" onClick={() => setStep("email")}>Modifier</button>
               </div>
-            </div>
-          </div>
-
-          {/* Info section */}
-          <div className="text-center" style={{ marginTop: "30px" }}>
-            <p style={{ color: "#666", fontSize: "0.9rem" }}>
-              Pas encore d'abonnement ?{" "}
-              <Link href="/abonnements" style={{ color: "#e50914", fontWeight: 600 }}>
-                Decouvrir nos offres
-              </Link>
-            </p>
-          </div>
-        </Container>
-      </section>
-    </>
+              <div className="tc-field">
+                <label className="tc-label" htmlFor="login-code">Code de vérification</label>
+                <input id="login-code" className="tc-input tc-otp" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={8}
+                  placeholder="••••••" value={code} onChange={(e) => setCode(e.target.value.replace(/\s/g, ""))} />
+              </div>
+              <button type="submit" className="tc-btn tc-btn--primary tc-btn--block tc-btn--lg" disabled={loading}>
+                {loading ? <span className="spinner-border spinner-border-sm" /> : "Se connecter"}
+              </button>
+              <div style={{ textAlign: "center", marginTop: 18, fontSize: ".86rem", color: "var(--tc-muted)" }}>
+                Pas reçu ?{" "}
+                <button type="button" className="tc-textlink" disabled={countdown > 0 || loading} onClick={() => requestCode()}>
+                  {countdown > 0 ? `Renvoyer dans ${countdown}s` : "Renvoyer le code"}
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
   );
 };
 

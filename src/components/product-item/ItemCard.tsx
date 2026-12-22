@@ -207,7 +207,7 @@ const ItemCard = ({ data }: any) => {
             </h5>
             <div className="gi-pro-rat-price" style={{ marginTop: "auto" }}>
               <span className="gi-price">
-                <span className="new-price" style={{ fontWeight: 700, color: "#e50914" }}>
+                <span className="new-price" style={{ fontWeight: 700, color: "#267A58" }}>
                   {Number(prix).toLocaleString("fr-FR")} F
                 </span>
                 {data.prixPromo && data.prix && (

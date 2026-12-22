@@ -78,7 +78,7 @@ function SouscrireSuccessContent() {
             } else {
               res = await abonnementsService.create({
                 email: metadata.email || "",
-                nom: metadata.nom || "Client Tkp Store",
+                nom: metadata.nom || "Client To Connect",
                 telephone: metadata.telephone || "",
                 typeCompteId: Number(metadata.typeCompteId),
                 duree: Number(metadata.duree || 1),
@@ -212,8 +212,8 @@ function SouscrireSuccessContent() {
                             style={{
                               display: "inline-block",
                               background: "#fff",
-                              color: "#e50914",
-                              border: "2px solid #e50914",
+                              color: "#267A58",
+                              border: "2px solid #267A58",
                               padding: "11px 26px",
                               borderRadius: "12px",
                               fontWeight: 700,
@@ -234,7 +234,7 @@ function SouscrireSuccessContent() {
                         href="/abonnements"
                         style={{
                           display: "inline-block",
-                          background: "#e50914",
+                          background: "#267A58",
                           color: "#fff",
                           padding: "13px 40px",
                           borderRadius: "12px",

@@ -1,16 +1,5 @@
-"use client";
-
-import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return (
-    <>
-      <Breadcrumb title={"Blog"} />
-      <section className="padding-tb-40">
-        <div className="container">
-          <p>Article indisponible pour le moment.</p>
-        </div>
-      </section>
-    </>
-  );
+  redirect("/");
 }

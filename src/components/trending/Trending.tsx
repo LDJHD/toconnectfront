@@ -54,7 +54,7 @@ const Trending = () => {
                 }}
               >
                 <div className="tkn-ring" style={{ width: "160px", height: "160px", right: "-50px", top: "-50px" }} />
-                <div className="tkn-ico" style={{ background: "rgba(229,9,20,0.22)" }}>
+                <div className="tkn-ico" style={{ background: "rgba(38,122,88,0.22)" }}>
                   <i className="fi-rr-crown" style={{ color: "#ff6b74" }}></i>
                 </div>
                 <h3>Découvrez nos meilleurs produits</h3>

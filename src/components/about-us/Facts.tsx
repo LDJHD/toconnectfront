@@ -9,7 +9,7 @@ const Facts = () => {
   ];
 
   return (
-    <section style={{ padding: "60px 0", background: "linear-gradient(135deg, #1a1a2e 0%, #e50914 100%)" }}>
+    <section style={{ padding: "60px 0", background: "linear-gradient(135deg, #1a1a2e 0%, #267A58 100%)" }}>
       <div className="container">
         <div className="row text-center">
           {facts.map((f, i) => (

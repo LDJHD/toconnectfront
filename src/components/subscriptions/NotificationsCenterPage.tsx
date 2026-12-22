@@ -50,9 +50,9 @@ function NotificationsCenterPage() {
           <div style={{ maxWidth: "800px", margin: "0 auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", flexWrap: "wrap", gap: "10px" }}>
               <h2 style={{ fontWeight: 700, margin: 0 }}>
-                Mes <span style={{ color: "#e50914" }}>notifications</span>
+                Mes <span style={{ color: "#267A58" }}>notifications</span>
                 {unread > 0 && (
-                  <span style={{ background: "#e50914", color: "#fff", fontSize: "0.8rem", fontWeight: 700, borderRadius: "12px", padding: "2px 10px", marginLeft: "10px", verticalAlign: "middle" }}>
+                  <span style={{ background: "#267A58", color: "#fff", fontSize: "0.8rem", fontWeight: 700, borderRadius: "12px", padding: "2px 10px", marginLeft: "10px", verticalAlign: "middle" }}>
                     {unread} non lues
                   </span>
                 )}
@@ -113,7 +113,7 @@ function NotificationsCenterPage() {
                       </div>
                       {n.lien && (
                         <div style={{ marginTop: "10px" }}>
-                          <a href={n.lien} target="_blank" rel="noopener noreferrer" style={{ color: "#e50914", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
+                          <a href={n.lien} target="_blank" rel="noopener noreferrer" style={{ color: "#267A58", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
                             Ouvrir →
                           </a>
                         </div>
