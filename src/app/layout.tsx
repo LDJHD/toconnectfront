@@ -15,6 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: (() => { try { return new URL(process.env.NEXT_PUBLIC_URL || "http://localhost:3000"); } catch { return new URL("http://localhost:3000"); } })(),
   title: {
     default: `${BRAND.name} — Abonnements streaming & boutique en ligne`,
     template: `%s | ${BRAND.name}`,
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={jakarta.variable}>
+    <html lang="fr" className={jakarta.variable} data-scroll-behavior="smooth">
       <body style={{ background: "none" }}>
         <Loader>
           <Providers>{children}</Providers>

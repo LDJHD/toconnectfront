@@ -11,23 +11,23 @@ const About = () => {
               <div className="gi-about-img">
                 <img
                   src={
-                    process.env.NEXT_PUBLIC_URL + "/assets/img/common/heroimage2.jpg"
+                    "/assets/img/common/heroimage2-900.jpg"
                   }
                   className="v-img"
                   alt="about"
                 />
                 <img
                   src={
-                    process.env.NEXT_PUBLIC_URL +
-                    "/assets/img/common/restauration.jpg"
+                    
+                    "/assets/img/common/restauration-1400.jpg"
                   }
                   className="h-img"
                   alt="about"
                 />
                 <img
                   src={
-                    process.env.NEXT_PUBLIC_URL +
-                    "/assets/img/common/boutique.jpg"
+                    
+                    "/assets/img/common/boutique-1400.jpg"
                   }
                   className="h-img"
                   alt="about"

@@ -8,7 +8,7 @@ import Team from '@/components/about-us/Team'
 const Page = () => {
     return (
         <>
-            <Breadcrumb title={"A propos"} />
+            <Breadcrumb title={"À propos"} />
             <About />
             <Service />
             <Facts />

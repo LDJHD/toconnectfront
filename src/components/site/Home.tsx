@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { IconType } from "react-icons";
-import { FiArrowRight, FiShield, FiZap, FiTruck, FiHeadphones, FiPlayCircle, FiGift, FiStar } from "react-icons/fi";
+import { FiArrowRight, FiShield, FiZap, FiTruck, FiHeadphones, FiPlayCircle, FiGift, FiStar, FiShoppingBag } from "react-icons/fi";
 import { TbBasket, TbShirt, TbShoe, TbDiamond, TbBread, TbChefHat, TbPerfume, TbBuildingCommunity, TbPackage } from "react-icons/tb";
 import { abonnementsService } from "@/lib/services/abonnements";
 import { articlesService } from "@/lib/services/articles";
@@ -38,10 +38,17 @@ function Hero() {
             </div>
           </div>
           <div className="tc-hero__visual" aria-hidden>
-            <div className="tc-hero__tile"><img src={PLATFORM_IMAGES.Netflix} alt="" /></div>
-            <div className="tc-hero__tile"><img src={PLATFORM_IMAGES["Prime Video"]} alt="" /></div>
-            <div className="tc-hero__tile"><img src={PLATFORM_IMAGES.Spotify} alt="" /></div>
-            <div className="tc-hero__tile"><img src="/assets/img/common/boutique.jpg" alt="" /></div>
+            <div className="tc-hero__main">
+              <img src="/assets/img/common/boutique-1400.jpg" alt="" />
+              <span className="tc-hero__tag"><FiShoppingBag /> Boutique en ligne · livraison rapide</span>
+            </div>
+            <div className="tc-hero__row">
+              {(["Netflix", "Prime Video", "Spotify"] as const).map((p) => (
+                <Link key={p} href={`/abonnements?plateforme=${encodeURIComponent(p)}`} className="tc-hero__tile" tabIndex={-1}>
+                  <img src={PLATFORM_IMAGES[p]} alt="" />
+                </Link>
+              ))}
+            </div>
             <div className="tc-hero__float"><i><FiZap /></i><div><b>Accès instantané</b><small>Identifiants envoyés par email</small></div></div>
           </div>
         </div>
@@ -92,7 +99,7 @@ function Plans() {
             {platforms.map((p) => <button key={p} className={`tc-tab ${tab === p ? "is-active" : ""}`} onClick={() => setTab(p)}>{p === "all" ? "Toutes" : p}</button>)}
           </div>
         )}
-        <div className="tc-grid tc-grid--4">{loading ? <PlanSkeletons /> : list.map((p) => <PlanCard key={p.id} plan={p} />)}</div>
+        <div className="tc-grid tc-grid--4 tc-scroll-x">{loading ? <PlanSkeletons /> : list.map((p) => <PlanCard key={p.id} plan={p} />)}</div>
       </div>
     </section>
   );
@@ -164,11 +171,11 @@ function Banners() {
       <div className="tc-container">
         <div className="tc-banners">
           <Link href="/boutique?cat=supermarche" className="tc-banner">
-            <img src="/assets/img/common/ravitaillment.jpg" alt="" loading="lazy" />
+            <img src="/assets/img/common/ravitaillment-1400.jpg" alt="" loading="lazy" />
             <div><small>Supermarché</small><h3>Vos courses du quotidien livrées à domicile</h3><span className="tc-btn tc-btn--light tc-btn--sm">Faire mes courses <FiArrowRight /></span></div>
           </Link>
           <Link href="/composer-pack" className="tc-banner">
-            <img src="/assets/img/common/restauration.jpg" alt="" loading="lazy" />
+            <img src="/assets/img/common/restauration-1400.jpg" alt="" loading="lazy" />
             <div><small>Nouveau</small><h3>Composez votre pack alimentaire sur mesure</h3><span className="tc-btn tc-btn--light tc-btn--sm">Composer <FiArrowRight /></span></div>
           </Link>
         </div>

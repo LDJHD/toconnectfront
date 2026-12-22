@@ -32,7 +32,8 @@ export default function ProductDetail() {
         const a = r.data?.article || r.data;
         if (!a?.id) { setState("missing"); return; }
         setP(a); setState("ok");
-        if (a.categoryId) articlesService.getAll({ category_id: a.categoryId, limit: 5 }).then((x) => setRelated(asList(x).filter((o) => o.id !== a.id).slice(0, 4))).catch(() => {});
+        if (Array.isArray(r.data?.similaires)) setRelated(r.data.similaires.slice(0, 4));
+        else if (a.categoryId) articlesService.getAll({ category_id: a.categoryId, limit: 5 }).then((x) => setRelated(asList(x).filter((o) => o.id !== a.id).slice(0, 4))).catch(() => {});
       })
       .catch(() => setState("missing"));
   }, [id]);
@@ -105,7 +106,7 @@ export default function ProductDetail() {
                 <FiHeart fill={wish.has(p.id) ? "currentColor" : "none"} />
               </button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 22 }}>
+            <div className="tc-pdp__actions">
               <button className="tc-btn tc-btn--primary tc-btn--lg" disabled={out} onClick={buyNow}><FiZap /> Acheter maintenant</button>
               <a className="tc-btn tc-btn--wa tc-btn--lg" target="_blank" rel="noreferrer"
                 href={waLink(`Bonjour ${BRAND.name}, je suis intéressé(e) par « ${p.nom} » (${fcfa(prix)}). Est-il disponible ?`)}><FaWhatsapp /> Question</a>
